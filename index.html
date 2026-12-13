@@ -531,7 +531,7 @@ button.skb{width:100%;display:flex;align-items:center;justify-content:center;gap
 <p style="margin:0 4px 14px;font-size:14px">4. Listo: el botón abrirá Atajos y arrancará el temporizador del reloj con el tiempo que elegiste. Los nombres de las acciones pueden variar según tu versión de iOS.</p>
 <button class="p" id="tshx" style="width:100%">Entendido</button></div></div>
 <div class="sh" id="sn"><div>
-  <div class="tb"><button class="ic" id="snx" aria-label="Guardar y volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="snt">Nueva nota</h2></div>
+  <div class="tb"><button class="ic" id="snx" aria-label="Guardar y volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="snt">Nueva nota</h2><button class="ic" id="snundo" aria-label="Deshacer última acción" title="Deshacer" style="margin-left:auto"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg></button></div>
   <div id="snb" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nota" data-ph="Escribe tu nota…"></div>
   <button class="mo" id="snr"><span class="hic" id="snri"></span><span><b>Recordatorio</b><small id="snrs">Sin recordatorio</small></span></button>
   <div class="stk"><button class="p" id="sns" style="width:100%">Guardar nota</button><button id="snd" style="width:100%;margin-top:8px;background:transparent;color:#e5584a">Eliminar nota</button></div>
@@ -1292,6 +1292,7 @@ document.getElementById("tsh").onclick=function(e){if(e.target===this)this.class
 var snr=document.getElementById("snr");document.getElementById("snri").innerHTML=ic("bell",22);document.getElementById("fabn").innerHTML=ic("note",22);
 document.getElementById("fabn").onclick=function(){openNote(null)};document.getElementById("d4").onclick=function(){go("t")};
 document.getElementById("snx").onclick=saveNote;
+document.getElementById("snundo").onclick=function(){var ed=document.getElementById("snb");ed.focus();try{document.execCommand("undo",false,null)}catch(e){};};
 document.getElementById("sns").onclick=function(){if(saveNote())toast("Nota guardada")};
 document.getElementById("snd").onclick=function(){var up=undoPoint();S.notes=S.notes.filter(function(x){return x.id!==nd.id});save();renderNotes();document.getElementById("sn").classList.remove("on");up("Nota eliminada")};
 [[10,"10 min"],[30,"30 min"],[60,"1 hora"],[180,"3 horas"],[1440,"1 día"]].forEach(function(x){var b=document.createElement("button");b.textContent=x[1];b.onclick=function(){remSet(Date.now()+x[0]*60000)};document.getElementById("nrc").appendChild(b)});
