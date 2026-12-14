@@ -1290,7 +1290,7 @@ function renderSet(){var el=document.getElementById("setx");if(!el||!ajsec||ajse
  var opt=function(a,v){return a.map(function(x){return '<option value="'+x[0]+'"'+(v===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("")};
  if(ajsec==="re"){
   h+='<div class="sc"><label class="sr"><span>Avisarme de mis hábitos</span><input type="checkbox" id="remon"'+(CFG.rem&&perm==="granted"?" checked":"")+'></label><label class="sr"><span>Avisarme de tareas rápidas</span><input type="checkbox" id="remq"'+(CFG.remq?" checked":"")+'></label><label class="sr"><span>Avisarme de recordatorios de notas</span><input type="checkbox" id="remn"'+(CFG.remn?" checked":"")+'></label><div class="sr"><span>Cuándo</span><select id="remlead">'+opt([[0,"A la hora del hábito"],[5,"5 min antes"],[10,"10 min antes"],[15,"15 min antes"]],CFG.lead)+'</select></div></div>'
-   +'<p class="stt">'+(perm==="denied"?"Las notificaciones están bloqueadas para este sitio. Actívalas en los permisos del navegador.":perm==="none"?"Este navegador no permite notificaciones aquí.":"Los avisos salen mientras la app esté abierta o en segundo plano. Con la app cerrada del todo no pueden llegar sin un servidor de notificaciones. Los recordatorios de tus notas funcionan igual.")+'</p>';
+   +'<p class="stt">'+(perm==="denied"?"Las notificaciones están bloqueadas para este sitio. Actívalas en los permisos del navegador.":perm==="none"?"Este navegador no permite notificaciones aquí.":window.HN?"Los avisos llegan aunque la app esté cerrada y sin internet. Abre la app al menos cada pocos días para programar los siguientes.":"Los avisos salen mientras la app esté abierta o en segundo plano. Con la app cerrada del todo no pueden llegar sin un servidor de notificaciones. Los recordatorios de tus notas funcionan igual.")+'</p>';
   if(perm==="granted"&&CFG.rem)h+='<button class="bt2" id="remtest">Probar aviso</button>'}
  if(ajsec==="gr")h+='<div class="sc"><div class="sr"><span>Día de gracia</span><select id="grace">'+opt([["off","Sin día de gracia"],["sem","1 por semana"],["mes","1 por mes"]],CFG.grace)+'</select></div></div><p class="stt">Un día fallado suelto no rompe tu racha si cumpliste el día anterior. Aplica a hábitos diarios y de días elegidos, y se marca con ❄ en la llama. Si necesitas omitir días completos, usa «Saltar día» en la pestaña Ahora.</p>';
  if(ajsec==="ce")h+='<div class="sc"><label class="sr"><span>Festejar al cerrar el día en 100%</span><input type="checkbox" id="celon"'+(CFG.cel?" checked":"")+'></label></div>';
@@ -1695,5 +1695,6 @@ document.getElementById("nun").onkeydown=function(e){if(e.key==="Enter"){e.preve
 document.getElementById("nu").onclick=function(e){if(e.target===this)this.classList.remove("on")};
 if(tab==="n")renderCdn();
 </script>
+<script src="native.js"></script>
 </body>
 </html>
