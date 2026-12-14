@@ -1,5 +1,5 @@
 /* Service worker de "Mis hábitos": funciona sin internet y permite instalar la app. */
-var V = "habitos-v10";
+var V = "habitos-v12";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", function (e) {

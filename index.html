@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Mis hábitos</title>
 <meta name="claude:search" content="Aplicación de hábitos diarios en español. Muestra una lista de tareas con horario, se marcan como hechas, tiene barra de progreso y una pantalla de alarma con botón para iniciar el hábito y un temporizador. Parecida a un rastreador de hábitos o lista de tareas diaria.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hábitos">
@@ -480,6 +480,64 @@ button.skb{width:100%;display:flex;align-items:center;justify-content:center;gap
 .hl{animation:hl 1.3s ease-out 4}
 @keyframes hl{0%{box-shadow:0 0 0 0 var(--ac)}70%,100%{box-shadow:0 0 0 14px transparent}}
 @media(prefers-reduced-motion:reduce){.hl{animation:none;outline:3px solid var(--ac)}}
+
+/* ===== v12: dock ancho completo, botón único, encabezado compacto, campos, notas ===== */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+:root{--dkb:max(10px,calc(env(safe-area-inset-bottom,0px) - 8px))}
+.dock{left:0;right:0;width:calc(100% - 24px);max-width:456px;margin:0 auto;transform:none;bottom:var(--dkb);gap:4px;padding:6px}
+.dk{flex:1;width:auto;min-width:0;height:48px;min-height:48px}
+#toast{bottom:calc(var(--dkb) + 130px)}
+.sr select{font-size:16px}
+#fabn,#fabs{display:none!important}
+#fxb{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
+#fxb.on{opacity:1;pointer-events:auto}
+#fx{position:fixed;right:max(16px,calc((100vw - 480px)/2 + 16px));bottom:calc(var(--dkb) + 66px);z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:12px;transition:transform .28s ease,opacity .22s ease}
+#fx.fxh{transform:translateY(26px) scale(.6);opacity:0;pointer-events:none}
+#fx #fab{position:relative;right:auto;bottom:auto;width:52px;height:52px;min-height:52px;padding:0;display:flex;align-items:center;justify-content:center}
+#fab svg{transition:transform .25s ease}
+#fx.open #fab svg{transform:rotate(45deg)}
+#fxm{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fxi{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 6px 0 16px;border-radius:999px;background:var(--cardg);color:var(--ink);border:1px solid var(--bd);box-shadow:0 8px 22px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:15px;font-weight:600;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .2s ease,transform .22s ease}
+.fxi i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background-color:var(--ac);background-image:var(--acg);color:var(--onac)}
+.fxi i svg{width:18px;height:18px}
+#fx.open .fxi{opacity:1;transform:none;pointer-events:auto;transition-delay:calc(var(--i)*40ms)}
+@media(prefers-reduced-motion:reduce){#fx,#fxb,.fxi,#fab svg{transition:none}}
+.tbar{position:fixed;z-index:4;top:calc(env(safe-area-inset-top,0px) + 4px);left:0;right:0;width:calc(100% - 32px);max-width:448px;margin:0 auto;height:10px;border-radius:999px;background:var(--trk);overflow:hidden;pointer-events:none}
+.tbar i{display:block;height:100%;width:0;border-radius:999px;background-color:var(--ac);background-image:var(--acg);box-shadow:0 0 12px -2px var(--ac);transition:width .4s}
+.top.cmp{margin-bottom:calc(8px + var(--cmpd,0px))}
+.top.cmp .pf .r,.top.cmp #now{display:none}
+.top.cmp .pf{padding:8px 12px}
+#sh input:not([type=checkbox]),#sh select,#sh .ipb{height:48px;min-height:48px;padding:0 14px;border-radius:18px;margin-bottom:12px;font-size:16px}
+#sh .ipb{padding-left:10px;border-radius:18px}
+#sh input[type=time],#sh input[type=number]{-webkit-appearance:none;appearance:none;text-align:left}
+#sh input::-webkit-date-and-time-value{text-align:left;margin:0}
+#ipt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.ncw .nc{min-height:64px;display:flex;flex-direction:column;justify-content:center;padding:10px 128px 10px 14px}
+.ncw .nbl{top:50%;right:10px;transform:translateY(-50%)}
+.ndc{position:absolute;top:50%;right:56px;transform:translateY(-50%);height:38px;min-width:38px;padding:0 12px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12.5px;white-space:nowrap;background:var(--bg);color:var(--mut);pointer-events:none}
+
+/* ===== v13: barra con %, notas, deslizar, sonidos ===== */
+.bar.tbar{height:24px;margin:0 auto}
+.tbar .l{font-size:12px}
+#v3{padding-top:48px}
+.wsc{touch-action:pan-y}
+#sn .stk{display:none}
+#snok{flex:none}
+#ndl{color:#e5584a}
+.ncw .nc{padding-right:150px}
+.ndw{position:absolute;top:50%;right:56px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none}
+.ndw .ndc{position:static;transform:none;height:24px;min-width:0;padding:0 10px;font-size:12px;max-width:104px;overflow:hidden;text-overflow:ellipsis}
+.ndw .ndc.ra{color:var(--ac);font-weight:600}
+.swp{position:relative;margin-bottom:8px;border-radius:20px;overflow:hidden}
+.swp>.row,.swp>.ncw{margin-bottom:0;touch-action:pan-y;position:relative}
+.swp .nc{margin-bottom:0}
+.swd{position:absolute;top:0;right:0;bottom:0;width:90px;min-height:0;padding:0;border-radius:0 20px 20px 0;background:#d9473a;color:#fff;font-weight:600;font-size:14px;opacity:0}
+@keyframes swl{from{transform:translateX(26px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-26px);opacity:.3}to{transform:none;opacity:1}}
+.app.swl{animation:swl .22s ease}.app.swr{animation:swr .22s ease}
+@media(prefers-reduced-motion:reduce){.app.swl,.app.swr{animation:none}}
+.sr .snd{display:flex;gap:8px;align-items:center;min-width:0;max-width:62%}
+.sr .snd select{max-width:none;min-width:0}
 </style>
 </head>
 <body>
@@ -512,15 +570,17 @@ button.skb{width:100%;display:flex;align-items:center;justify-content:center;gap
   <div id="cur"></div>
   <div id="nxh"></div>
   <div id="nxt"></div>
+  <div id="cdh"></div><div id="cdn"></div>
 </div>
 <div class="app" id="v4" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 14px"><h1 style="font-size:28px;font-weight:600;margin:0">Notas</h1></div><div id="nlist"></div></div>
 <div class="app" id="v5" style="display:none"><h1 style="font-size:28px;font-weight:600;margin:0 0 6px">Temporizador</h1><div id="tbody"></div></div>
 <div class="dlg" id="tpd"><div><h2>Nueva sugerencia</h2><div class="tpw"><label class="tpf"><input id="tph" type="number" min="0" max="23" inputmode="numeric" placeholder="0"><span>horas</span></label><label class="tpf"><input id="tpm" type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span>min</span></label><label class="tpf"><input id="tps" type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span>seg</span></label></div><button class="p" id="tpok" style="width:100%;margin-top:12px">Agregar</button><button id="tpno" style="width:100%;margin-top:6px;background:transparent">Cancelar</button></div></div>
 <div class="dlg" id="vac" style="z-index:7"><div><h2>La app está vacía</h2><p class="hint">No encontré datos tuyos guardados aquí. Si tienes una copia de seguridad, impórtala.</p><button class="p" id="vaci" style="width:100%">Importar copia</button><button id="vacn" style="width:100%;margin-top:8px;background:transparent">Empezar de cero</button><input id="vacf" type="file" accept=".json,application/json" hidden></div></div>
 <nav class="dock"><button class="dk on" id="d1" aria-label="Hábitos"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg></button><button class="dk" id="d3" aria-label="Ahora"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 9.1A7 7 0 1 1 11.2 18.9"/><path d="M15 7V4M13 3.5h4M20 8l1-1M15 14l2.5-2.5"/><path d="M4 10.5h4M2 14h7M4 17.5h4"/></svg></button><button class="dk" id="d5" aria-label="Temporizador"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8.2"/><path d="M12 14V9a5 5 0 1 1 -4.33 7.5z" fill="currentColor" stroke="none"/><path d="M10 2h4M12 2v3.5M18.5 7.5l1.5-1.5"/></svg></button><button class="dk" id="d4" aria-label="Notas"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></button><button class="dk" id="d2" aria-label="Perfil"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></button></nav>
-<button class="fab p" id="fab" aria-label="Agregar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="fab" id="fabn" aria-label="Nota rápida"></button>
-<button id="fabs" aria-label="Saltar día" style="display:none"></button>
+<div id="tb3" class="bar tbar" style="display:none" aria-hidden="true"><div class="f" id="tf3"></div><div class="l" id="tl3"></div><div class="l l2" id="tl3b"></div></div>
+<div id="fxb"></div>
+<div id="fx"><div id="fxm"></div><button class="fab p" id="fab" aria-label="Agregar" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<button id="fabn" aria-label="Nota rápida" hidden></button><button id="fabs" aria-label="Saltar día" hidden></button>
 <div class="ov" id="bka" style="z-index:15"><div class="bki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20z"/><path d="M12 10v5M12 17.5h.01"/></svg></div><div class="t">Guarda tu copia</div><button class="p" id="bkay">Ir a guardar copia</button><button class="s" id="bkal">Más tarde</button></div>
 <div class="ov" id="tfin" style="z-index:15"><div class="bki" style="color:var(--ac);background:var(--card)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 9v5l3 2"/><circle cx="12" cy="14" r="8"/></svg></div><div class="t">Tiempo cumplido</div><button class="p" id="tfok">Detener</button></div>
 <div class="dlg" id="tsh"><div><h2>Enviar al reloj del iPhone</h2>
@@ -531,11 +591,11 @@ button.skb{width:100%;display:flex;align-items:center;justify-content:center;gap
 <p style="margin:0 4px 14px;font-size:14px">4. Listo: el botón abrirá Atajos y arrancará el temporizador del reloj con el tiempo que elegiste. Los nombres de las acciones pueden variar según tu versión de iOS.</p>
 <button class="p" id="tshx" style="width:100%">Entendido</button></div></div>
 <div class="sh" id="sn"><div>
-  <div class="tb"><button class="ic" id="snx" aria-label="Guardar y volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="snt">Nueva nota</h2><button class="ic" id="snundo" aria-label="Deshacer última acción" title="Deshacer" style="margin-left:auto"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg></button></div>
+  <div class="tb"><button class="ic" id="snx" aria-label="Guardar y volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><button class="ic p" id="snok" aria-label="Guardar nota" title="Guardar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><h2 id="snt">Nueva nota</h2><button class="ic" id="snundo" aria-label="Deshacer última acción" title="Deshacer" style="margin-left:auto"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg></button></div>
   <div id="snb" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nota" data-ph="Escribe tu nota…"></div>
   <button class="mo" id="snr"><span class="hic" id="snri"></span><span><b>Recordatorio</b><small id="snrs">Sin recordatorio</small></span></button>
   <div class="stk"><button class="p" id="sns" style="width:100%">Guardar nota</button><button id="snd" style="width:100%;margin-top:8px;background:transparent;color:#e5584a">Eliminar nota</button></div>
-  <div id="nbar"><div id="npn" hidden><small>Estilo</small><div class="ng"><button data-b="h1">Título</button><button data-b="h2">Encabezado</button><button data-b="h3">Subtítulo</button><button data-b="div">Texto</button></div><small>Tamaño</small><div class="ng"><button id="nmn" aria-label="Reducir tamaño">−</button><input id="nsz" type="number" inputmode="numeric" min="10" max="72" value="16" aria-label="Tamaño de letra"><button id="nmx" aria-label="Aumentar tamaño">+</button></div><small>Letra</small><div class="ng"><button data-c="bold" aria-label="Negrita"><b>N</b></button><button data-c="italic" aria-label="Cursiva"><i>K</i></button><button data-c="underline" aria-label="Subrayado"><u>S</u></button><button data-c="strikeThrough" aria-label="Tachado"><s>T</s></button></div><small>Alineación</small><div class="ng"><button data-c="justifyLeft" aria-label="Izquierda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></button><button data-c="justifyCenter" aria-label="Centrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button><button data-c="justifyRight" aria-label="Derecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M10 12h10M7 18h13"/></svg></button></div></div><div id="ntb"><button id="naa" aria-label="Formato de texto" aria-expanded="false">Aa</button><button id="nck" aria-label="Lista con círculos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12l3.2 2.8L16 9"/></svg></button><button id="nim" aria-label="Añadir imagen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></button><input id="nimf" type="file" accept="image/*" hidden></div></div>
+  <div id="nbar"><div id="npn" hidden><small>Estilo</small><div class="ng"><button data-b="h1">Título</button><button data-b="h2">Encabezado</button><button data-b="h3">Subtítulo</button><button data-b="div">Texto</button></div><small>Tamaño</small><div class="ng"><button id="nmn" aria-label="Reducir tamaño">−</button><input id="nsz" type="number" inputmode="numeric" min="10" max="72" value="16" aria-label="Tamaño de letra"><button id="nmx" aria-label="Aumentar tamaño">+</button></div><small>Letra</small><div class="ng"><button data-c="bold" aria-label="Negrita"><b>N</b></button><button data-c="italic" aria-label="Cursiva"><i>K</i></button><button data-c="underline" aria-label="Subrayado"><u>S</u></button><button data-c="strikeThrough" aria-label="Tachado"><s>T</s></button></div><small>Alineación</small><div class="ng"><button data-c="justifyLeft" aria-label="Izquierda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></button><button data-c="justifyCenter" aria-label="Centrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button><button data-c="justifyRight" aria-label="Derecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M10 12h10M7 18h13"/></svg></button></div></div><div id="ntb"><button id="naa" aria-label="Formato de texto" aria-expanded="false">Aa</button><button id="nck" aria-label="Lista con círculos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12l3.2 2.8L16 9"/></svg></button><button id="nim" aria-label="Añadir imagen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></button><button id="ndl" aria-label="Eliminar nota" style="display:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button><input id="nimf" type="file" accept="image/*" hidden></div></div>
 </div></div>
 <div class="dlg" id="nrm" style="z-index:13"><div>
   <h2>Recordarme</h2><label>Dentro de</label><div class="chips" id="nrc"></div>
@@ -720,7 +780,7 @@ function row(h,mode){
  r.querySelector(".info").onclick=function(){if(r._lp){r._lp=false;return}if(editMode){openEdit(h);return}if(act)openOv(h,false)};
  var ck=r.querySelector(".chk");if(ck)ck.onclick=function(){
   if(!act)return;var up=undoPoint(),was=nToday(h)>0&&!h.rep;
-  if(h.rep)mark(h);else if(nToday(h)>0){qlRm(h);h.log=h.log.filter(function(k){return k!==T()});if(h.tm)delete h.tm[T()];save()}else if(!isDone(h))mark(h);
+  if(h.rep)mark(h);else if(nToday(h)>0){qlRm(h);h.log=h.log.filter(function(k){return k!==T()});if(h.tm)delete h.tm[T()];save()}else if(!isDone(h))mark(h);else if(unmarkPeriod(h))was=true;
   render();up(was?"Marca quitada":"«"+h.name+"» hecho")};
  var u=r.querySelector("[data-u]");if(u)u.onclick=function(){var up=undoPoint();unmark(h);render();up("Quitada una repetición")};
  var be=r.querySelector("[data-ed]"),br=r.querySelector("[data-rm]");if(be)be.onclick=function(){openEdit(h)};if(br)br.onclick=function(){remToday(h)};
@@ -729,7 +789,7 @@ function row(h,mode){
  r.addEventListener("pointermove",function(e){if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>10)cl()});
  ["pointerup","pointercancel","pointerleave"].forEach(function(k){r.addEventListener(k,cl)});
  r.oncontextmenu=function(e){e.preventDefault()};
- return r}
+ return swipeDel(r,"Eliminar",function(){askDelHabit(h)})}
 function tmk(){var d=new Date();return dk(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))}
 function tomDue(h){if(h.off||h.freq==="unico"||(h.skip&&h.skip.indexOf(tmk())>-1))return false;if(h.freq==="diario")return true;if(h.freq==="dias")return h.days.indexOf((di()+1)%7)>-1;return !isDone(h)}
 function pcol(p){return p>=100?"#4fd18b":p>=85?"#8bdc6a":p>=60?"#d6de58":p>=30?"#ffb347":"#ff7a5c"}
@@ -769,13 +829,13 @@ function ringNow(){var d=new Date(),sn=d.getHours()*3600+d.getMinutes()*60+d.get
   if(e){var rem=Math.max(0,Math.round((e-Date.now())/1000));l.textContent="Tiempo restante";setNt("t",fmtT(rem));setSeg("sgn",Math.min(1,rem/tot))}
   else{l.textContent="Listo para empezar";setNt("p");setSeg("sgn",1)}}
  else{var nx=S.habits.filter(function(h){return isDue(h)&&eSt(h)*60>sn&&!isDone(h)})[0];l.textContent=nx?"Sigue en":"";n.textContent=nx?nx.name:"Sin más actividades hoy";setNt("t",nx?fmtT(eSt(nx)*60-sn):"Libre");setSeg("sgn",0)}}
-function tickClock(){if(tab==="n"){ringNow();renderNow()}tmrTick()}
+function tickClock(){if(tab==="n"){ringNow();renderNow()}tmrTick();actEnd()}
 function render(){
  S.habits.sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0});
  var due=S.habits.filter(isDue),pend=due.filter(function(h){return !isDone(h)}),dn=due.filter(isDone);
  var pc=due.length?Math.round(dn.length/due.length*100):0;
  var f=document.getElementById("pf");f.style.width=pc+"%";f.style.background=pcol(pc);
- document.getElementById("pl").textContent=pc+"%";
+ document.getElementById("pl").textContent=pc+"%";var tf3=document.getElementById("tf3");if(tf3){tf3.style.width=pc+"%";document.getElementById("tl3").textContent=pc+"%";var tb2=document.getElementById("tl3b");tb2.textContent=pc+"%";tb2.style.clipPath="inset(0 "+(100-pc)+"% 0 0)"}
  var l2=document.getElementById("pl2");l2.textContent=pc+"%";l2.style.clipPath="inset(0 "+(100-pc)+"% 0 0)";checkCel(pc,due.length);
  document.getElementById("pn").textContent=S.profile.name;document.getElementById("edm").classList.toggle("on",editMode);setAv(document.getElementById("av"));setAv(document.getElementById("av2"));setAv(document.getElementById("av3"));
  document.getElementById("fecha").textContent=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
@@ -792,7 +852,7 @@ function render(){
  var gr=[[],[],[]];items.forEach(function(h){gr[mom(h.time)].push(h)});
  gr.forEach(function(g,i){if(!g.length)return;var hd=document.createElement("div");hd.className="mm";hd.innerHTML=ic(MOM[i][1],16)+'<span>'+MOM[i][0]+'</span><em>'+(mode==="today"?g.filter(isDone).length+'/'+g.length:g.length)+'</em>';l.appendChild(hd);g.forEach(function(h){l.appendChild(row(h,mode))})});
  var eb=document.getElementById("esg");if(eb)eb.onclick=function(){sugOpen(true)};
- [].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.f===filt)});lastNow="";if(tab==="n")renderNow()}
+ [].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.f===filt)});lastNow="";if(tab==="n"){renderNow();renderCdn()}}
 function lock(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x}).catch(function(){})}catch(e){}}
 function unlock(){try{if(wl){wl.release();wl=null}}catch(e){}}
 function tmr(h){return S.timers&&S.timers[h.id]}
@@ -832,7 +892,7 @@ mn.onclick=function(e){if(e.target===mn)mn.classList.remove("on")};
 document.getElementById("mh").onclick=function(){mn.classList.remove("on");sheet(true)};
 document.getElementById("mq").onclick=function(){mn.classList.remove("on");quick(true)};
 var FABH=document.getElementById("fab").innerHTML;
-document.getElementById("fab").onclick=function(){if(tab==="n")quick(true);else if(tab==="t")openNote(null);else if(tab==="m")tpOpen();else mn.classList.add("on")};
+document.getElementById("fab").onclick=function(){var L=fxList();if(!L.length)return;if(L.length===1){L[0][2]();return}if(FXO)fxClose();else fxOpen(L)};
 document.getElementById("cx").onclick=function(){sheet(false)};
 var dd=document.getElementById("dd"),fr=document.getElementById("fr");
 var editId=null,selIcon=null,ipk=document.getElementById("ipk");
@@ -856,9 +916,9 @@ document.getElementById("addb").onclick=function(){
  n.value="";save();sheet(false);render()};
 setInterval(function(){var now=hm();render();checkRem();checkNotes();bkCheck();
  if(alerted!==now&&!ovOn&&!out){var h=S.habits.filter(function(x){return x.time===now&&isDue(x)&&!isDone(x)})[0];
-  if(h){alerted=now;openOv(h,true)}}},20000);
+  if(h){alerted=now;openOv(h,true);playSnd(CFG.snA);if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(e){}}}},20000);
 [].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.onclick=function(){filt=b.dataset.f;render()}});
-function go(t){tab=t;["h","p","n","t","m"].forEach(function(k){document.getElementById({h:"v1",p:"v2",n:"v3",t:"v4",m:"v5"}[k]).style.display=k===t?"":"none"});var fb=document.getElementById("fab");fb.style.display=(t==="h"||t==="n"||t==="t")?"":"none";document.getElementById("fabn").style.display=(t==="h"||t==="n"||t==="m")?"":"none";document.getElementById("fabs").style.display=t==="n"?"":"none";document.getElementById("d4").classList.toggle("on",t==="t");document.getElementById("d5").classList.toggle("on",t==="m");fb.innerHTML=t==="n"?ic("bolt",28):FABH;document.getElementById("d1").classList.toggle("on",t==="h");document.getElementById("d2").classList.toggle("on",t==="p");document.getElementById("d3").classList.toggle("on",t==="n");if(t==="p"){document.getElementById("pnm").value=S.profile.name;renderProf()}lastNow="";if(t==="n"){ringNow();renderNow();renderSkip()}if(t==="t")renderNotes();if(t==="m")renderTmr();window.scrollTo(0,0)}
+function go(t){tab=t;["h","p","n","t","m"].forEach(function(k){document.getElementById({h:"v1",p:"v2",n:"v3",t:"v4",m:"v5"}[k]).style.display=k===t?"":"none"});fxSync();var b3=document.getElementById("tb3");if(b3)b3.style.display=t==="n"?"":"none";cmpSet(false);document.getElementById("d4").classList.toggle("on",t==="t");document.getElementById("d5").classList.toggle("on",t==="m");document.getElementById("d1").classList.toggle("on",t==="h");document.getElementById("d2").classList.toggle("on",t==="p");document.getElementById("d3").classList.toggle("on",t==="n");if(t==="p"){document.getElementById("pnm").value=S.profile.name;renderProf()}lastNow="";if(t==="n"){ringNow();renderNow();renderSkip();renderCdn()}if(t==="t")renderNotes();if(t==="m")renderTmr();window.scrollTo(0,0)}
 document.getElementById("d3").onclick=function(){go("n")};
 document.getElementById("d1").onclick=function(){go("h")};
 document.getElementById("d2").onclick=function(){go("p")};
@@ -966,7 +1026,7 @@ window.addEventListener("scroll",function(){var n=document.getElementById("now")
  else if(!nowT&&!n.classList.contains("hid")){nowT=setTimeout(function(){nowT=null;if((window.pageYOffset||0)>6)n.classList.add("hid")},5000)}},{passive:true});
 /* ===== v10: validación, deshacer, recordatorios, gracia, celebración, detalle, sugerencias, copia, ajustes ===== */
 var FQS=["diario","dias","semanal","mensual","anual","unico"],DN=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],MOM=[["Mañana","sun","la mañana"],["Tarde","sunset","la tarde"],["Noche","moon","la noche"]];
-var CFG={grace:"sem",remq:false,remn:true,rem:false,lead:0,cel:true,bk:7},lastPc=null,dlFn=null,hdH=null,hdM=0,dip=null,tT=null,tU=null,NF={d:"",k:{}},_uc=0;
+var CFG={grace:"sem",remq:false,remn:true,rem:false,lead:0,cel:true,bk:7,snA:"pay",snT:"campana",snN:"gota"},lastPc=null,dlFn=null,hdH=null,hdM=0,dip=null,tT=null,tU=null,NF={d:"",k:{}},_uc=0;
 var PLUS='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 var CHV=function(d){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'};
 function uid(){return Date.now()*10+(_uc++%10)}
@@ -1008,7 +1068,7 @@ function cleanState(r,u){
  return o}
 
 /* --- ajustes generales (por dispositivo) --- */
-function applyCfg(c){if(!c||typeof c!=="object")return;if(["off","sem","mes"].indexOf(c.grace)>-1)CFG.grace=c.grace;CFG.rem=c.rem===true;CFG.remq=c.remq===true;CFG.remn=c.remn!==false;if([0,5,10,15].indexOf(c.lead)>-1)CFG.lead=c.lead;CFG.cel=c.cel!==false;if([0,1,3,7,14,30].indexOf(c.bk)>-1)CFG.bk=c.bk}
+function applyCfg(c){if(!c||typeof c!=="object")return;if(["off","sem","mes"].indexOf(c.grace)>-1)CFG.grace=c.grace;CFG.rem=c.rem===true;CFG.remq=c.remq===true;CFG.remn=c.remn!==false;if([0,5,10,15].indexOf(c.lead)>-1)CFG.lead=c.lead;CFG.cel=c.cel!==false;if([0,1,3,7,14,30].indexOf(c.bk)>-1)CFG.bk=c.bk;["snA","snT","snN"].forEach(function(k){if(["pay","campana","gota","arpegio","digital","suave","alarma","off"].indexOf(c[k])>-1)CFG[k]=c[k]})}
 function cfgSave(){try{localStorage.setItem("habitos-cfg",JSON.stringify(CFG))}catch(e){}}
 try{applyCfg(JSON.parse(localStorage.getItem("habitos-cfg")))}catch(e){}
 try{var _nf=JSON.parse(localStorage.getItem("habitos-nf"));if(_nf&&_nf.d===T()&&_nf.k&&typeof _nf.k==="object")NF=_nf;else NF={d:T(),k:{}}}catch(e){NF={d:T(),k:{}}}
@@ -1180,7 +1240,7 @@ var ajsec="",PST="",bkHL=false,gN=true;try{gN=localStorage.getItem("habitos-nxo"
 function nxHead(n){var h=document.getElementById("nxh");h.innerHTML=gh("n","Siguientes",n,gN);document.getElementById("nxt").style.display=gN?"":"none";
  h.firstChild.onclick=function(){gN=!gN;try{localStorage.setItem("habitos-nxo",gN?"1":"0")}catch(e){}lastNow="";renderNow()}}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(g){PST=g?"si":"no"}).catch(function(){})}catch(e){}
-var AJ=[["ap","palette","Apariencia","Tema e icono"],["re","bell","Recordatorios","Avisos de hábitos y notas"],["gr","moon","Días de gracia","Protege tus rachas"],["ce","sparkles","Celebración","Al cerrar el día en 100%"],["bk","layers","Copia de seguridad","Exportar, importar y recordatorio"],["in","home","Instalar como app","Información"]];
+var AJ=[["ap","palette","Apariencia","Tema e icono"],["re","bell","Recordatorios","Avisos de hábitos y notas"],["gr","moon","Días de gracia","Protege tus rachas"],["ce","sparkles","Celebración","Al cerrar el día en 100%"],["so","bell","Sonidos","Cronómetro, temporizador y notas"],["bk","layers","Copia de seguridad","Exportar, importar y recordatorio"],["in","home","Instalar como app","Información"]];
 function renderAj(){var g=function(i){return document.getElementById(i)},s=AJ.filter(function(x){return x[0]===ajsec})[0];
  g("ajt").textContent=s?s[2]:"Ajustes";g("ajm").style.display=s?"none":"";g("apar").style.display=ajsec==="ap"?"":"none";g("setx").style.display=s&&ajsec!=="ap"?"":"none";
  if(!s){g("ajm").innerHTML=AJ.map(function(x){return '<button class="mo" data-s="'+x[0]+'"><span class="hic">'+ic(x[1],22)+'</span><span style="flex:1"><b>'+x[2]+'</b><small>'+x[3]+'</small></span><span class="chv">'+CHV("M9 6l6 6l-6 6")+'</span></button>'}).join("");
@@ -1195,6 +1255,7 @@ function renderSet(){var el=document.getElementById("setx");if(!el||!ajsec||ajse
   if(perm==="granted"&&CFG.rem)h+='<button class="bt2" id="remtest">Probar aviso</button>'}
  if(ajsec==="gr")h+='<div class="sc"><div class="sr"><span>Día de gracia</span><select id="grace">'+opt([["off","Sin día de gracia"],["sem","1 por semana"],["mes","1 por mes"]],CFG.grace)+'</select></div></div><p class="stt">Un día fallado suelto no rompe tu racha si cumpliste el día anterior. Aplica a hábitos diarios y de días elegidos, y se marca con ❄ en la llama. Si necesitas omitir días completos, usa «Saltar día» en la pestaña Ahora.</p>';
  if(ajsec==="ce")h+='<div class="sc"><label class="sr"><span>Festejar al cerrar el día en 100%</span><input type="checkbox" id="celon"'+(CFG.cel?" checked":"")+'></label></div>';
+ if(ajsec==="so")h+=sndHtml();
  if(ajsec==="bk")h+='<p class="hint">Guarda todos tus perfiles, hábitos, notas y rachas en un archivo. En iPhone elige «Guardar en Archivos» cuando se abra el menú. Si el navegador borra los datos del sitio, puedes recuperarlos con «Restaurar copia».'+(bk?" Última copia: "+bk+".":"")+'</p><button class="bt2 p'+(bkHL?' hl':'')+'" id="bkx">Guardar copia en el teléfono</button><button class="bt2" id="bki">Restaurar copia</button><input type="file" id="impf" accept="application/json,.json" hidden>'
   +'<div class="sc" style="margin-top:14px"><div class="sr"><span>Recordarme guardar copia</span><select id="bkr">'+opt([[0,"Nunca"],[1,"Cada día"],[3,"Cada 3 días"],[7,"Cada 7 días"],[14,"Cada 14 días"],[30,"Cada 30 días"]],CFG.bk)+'</select></div></div>'
   +'<p class="stt">'+(standalone()||PST==="si"?"Los datos de esta app están protegidos contra el borrado automático del navegador.":"Safari puede borrar los datos de un sitio que no abres en unos 7 días. Instalar la app en la pantalla de inicio lo evita; la copia es tu respaldo.")+' Un sitio web no puede guardar archivos solo, por eso la copia se hace con el botón y la app te avisa cuando toca: con una ventana si la tienes abierta y con una notificación si está en segundo plano (si diste permiso de avisos).</p>';
@@ -1219,15 +1280,15 @@ function fdt(ms){var d=new Date(ms),n=new Date(),t=dk(d)===dk(n),m=dk(d)===tmk()
 function renderNotes(){var el=document.getElementById("nlist"),a=S.notes.slice().sort(function(x,y){return y.upd-x.upd});
  el.innerHTML=a.length?"":'<div class="empty">Aún no tienes notas.<br>Toca + para escribir una.</div>';
  a.forEach(function(n){var ls=n.text.trim().split("\n"),rest=ls.slice(1).join("\n").trim(),b=document.createElement("button");b.className="nc";
-  b.innerHTML='<b>'+esc(ls[0])+'</b>'+(rest?'<p>'+esc(rest)+'</p>':'')+'<small'+(n.rem&&!n.rd?' class="ra"':'')+'>'+(n.rem?(n.rd?"Recordatorio pasado · ":"⏰ ")+fdt(n.rem):new Date(n.upd).toLocaleDateString("es",{day:"numeric",month:"short"}))+'</small>';
+  b.innerHTML='<b>'+esc(ls[0])+'</b>'+(rest?'<p>'+esc(rest)+'</p>':'');
   b.onclick=function(){openNote(n)};
   var w=document.createElement("div"),t=document.createElement("button"),on=!!(n.rem&&!n.rd);w.className="ncw";t.className="nbl"+(on?" on":"");t.setAttribute("aria-pressed",on);t.setAttribute("aria-label",on?"Desactivar recordatorio":"Activar recordatorio");t.innerHTML=ic("bell",18);
   t.onclick=function(){if(on){n.roff=n.rem;n.rem=null;save();renderNotes();toast("Recordatorio desactivado")}else if(n.roff>Date.now()){n.rem=n.roff;n.rd=false;save();askNotif();renderNotes();toast("Recordatorio: "+fdt(n.rem))}else{nCard=n;nd={id:n.id,rem:null,rd:false};snr.onclick()}};
-  w.appendChild(b);w.appendChild(t);el.appendChild(w)})}
+  var dw=document.createElement("div");dw.className="ndw";var dc=document.createElement("span");dc.className="ndc";dc.textContent=new Date(n.upd).toLocaleDateString("es",{day:"numeric",month:"short"}).replace(".","");dw.appendChild(dc);if(n.rem&&!n.rd){var rc=document.createElement("span");rc.className="ndc ra";rc.textContent=fdt(n.rem);dw.appendChild(rc)}w.appendChild(b);w.appendChild(dw);w.appendChild(t);el.appendChild(swipeDel(w,"Eliminar",function(){var up=undoPoint();S.notes=S.notes.filter(function(x){return x!==n});save();renderNotes();up("Nota eliminada")}))})}
 var nd={id:null,rem:null,rd:false},nQ=null,nCard=null;
 function ndRem(){document.getElementById("snrs").textContent=nd.rem?fdt(nd.rem)+(nd.rd?" · ya pasó":""):"Sin recordatorio"}
 function openNote(n){nCard=null;var g=function(i){return document.getElementById(i)};nd=n?{id:n.id,rem:n.rem,rd:n.rd}:{id:null,rem:null,rd:false};
- g("npn").hidden=true;g("sn").classList.remove("pn");g("nsz").value="16";g("naa").setAttribute("aria-expanded","false");g("snb").innerHTML=n?(n.html?cleanHtml(n.html):esc(n.text).replace(/\n/g,"<br>")):"";g("snt").textContent=n?"Nota":"Nueva nota";g("snd").style.display=n?"":"none";ndRem();g("sn").classList.add("on");g("sn").scrollTop=0;
+ g("npn").hidden=true;g("sn").classList.remove("pn");g("nsz").value="16";g("naa").setAttribute("aria-expanded","false");g("snb").innerHTML=n?(n.html?cleanHtml(n.html):esc(n.text).replace(/\n/g,"<br>")):"";g("snt").textContent=n?"Nota":"Nueva nota";g("snd").style.display=n?"":"none";g("ndl").style.display=n?"":"none";ndRem();g("sn").classList.add("on");g("sn").scrollTop=0;
  if(!n)setTimeout(function(){g("snb").focus()},60)}
 function saveNote(){var ed=document.getElementById("snb"),v=ed.innerText.replace(/\u200B/g,"").replace(/\s+$/,""),img=!!ed.querySelector("img"),n=nd.id?S.notes.filter(function(x){return x.id===nd.id})[0]:null,sh=document.getElementById("sn");
  if(!v.trim()&&!img){sh.classList.remove("on");return false}
@@ -1242,7 +1303,7 @@ function askNotif(){try{if("Notification" in window&&Notification.permission==="
 function remSet(ms){if(nCard){nCard.rem=ms;nCard.rd=false;nCard=null;save();renderNotes()}nd.rem=ms;nd.rd=false;ndRem();document.getElementById("nrm").classList.remove("on");if(ms)askNotif()}
 function checkNotes(){if(out||nQ||!S||!S.notes)return;var now=Date.now(),n=S.notes.filter(function(x){return x.rem&&!x.rd&&x.rem<=now}).sort(function(a,b){return a.rem-b.rem})[0];if(!n)return;
  if(!CFG.remn){n.rd=true;save();if(tab==="t")renderNotes();return}
- n.rd=true;save();nQ=n;document.getElementById("nalt").textContent=n.text;document.getElementById("nal").classList.add("on");
+ n.rd=true;save();nQ=n;playSnd(CFG.snN);document.getElementById("nalt").textContent=n.text;document.getElementById("nal").classList.add("on");
  if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(e){}if(document.hidden)notify("Recordatorio",n.text.slice(0,120),"nota-"+n.id);if(tab==="t")renderNotes()}
 function goBackup(){var g=function(i){return document.getElementById(i)};if(g("sn").classList.contains("on"))saveNote();
  ["sh","sq","sg","hd","sn","mn","am","ac","skd","nrm"].forEach(function(i){g(i).classList.remove("on")});hdH=null;bkHL=true;ptab="aj";ajsec="bk";go("p")}
@@ -1260,7 +1321,7 @@ var TM={st:"idle",end:0,tot:0,rem:0},tv=[0,5,0],AC=null,tDone=false;
 try{var _t=JSON.parse(localStorage.getItem("habitos-tmr"));if(_t&&(_t.st==="run"||_t.st==="pause")&&isFinite(+_t.tot)&&+_t.tot>0)TM={st:_t.st,end:+_t.end||0,tot:+_t.tot,rem:+_t.rem||0}}catch(e){}
 function tSave(){try{localStorage.setItem("habitos-tmr",JSON.stringify(TM))}catch(e){}}
 function tLeft(){return TM.st==="run"?Math.max(0,Math.ceil((TM.end-Date.now())/1000)):TM.st==="pause"?TM.rem:0}
-function beep(){try{var c=AC||(AC=new(window.AudioContext||window.webkitAudioContext)());if(c.state==="suspended")c.resume();var o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.18)}catch(e){}}
+function beep(){playSnd(CFG.snT)}
 function tStart(sec){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}TM={st:"run",end:Date.now()+sec*1000,tot:sec,rem:0};tSave();renderTmr()}
 function tUpd(){var l=tLeft(),a=document.getElementById("tt");if(!a)return;a.textContent=fmtT(l);setSeg("sgt2",Math.min(1,l/TM.tot));
  var e=new Date(TM.end),z=function(x){return("0"+x).slice(-2)};document.getElementById("tl").textContent=TM.st==="pause"?"En pausa":"Termina a las "+z(e.getHours())+":"+z(e.getMinutes())}
@@ -1270,12 +1331,11 @@ function tmrTick(){if(TM.st==="run"&&Date.now()>=TM.end&&!tDone){tDone=true;TM={
 function wMark(w,i,k){var a=w.querySelector(".sel");if(a)a.classList.remove("sel");if(k==null)k=Math.max(0,Math.min(w.children.length-1,Math.round(w.scrollTop/36)));w.children[k].classList.add("sel");tv[i]=k}
 function setTv(a){tv=a.slice();[0,1,2].forEach(function(i){var w=document.getElementById("w"+i);w.scrollTop=tv[i]*36;wMark(w,i,tv[i])})}
 function renderTmr(){var el=document.getElementById("tbody");if(!el)return;
- if(tab==="m")document.getElementById("fab").style.display=TM.st==="idle"?"":"none";
+ if(tab==="m")fxSync();
  if(TM.st==="idle"){
-  el.innerHTML='<div class="whl"><span>horas</span><span>min</span><span>seg</span></div><div class="wh">'+[24,60,60].map(function(n,i){var it="";for(var k=0;k<n;k++)it+="<div>"+("0"+k).slice(-2)+"</div>";return '<div class="wsc" id="w'+i+'">'+it+'</div>'}).join("")+'</div><div class="chips" id="tpr"></div><button class="p" id="tgo" style="width:100%;margin-top:6px">Iniciar</button>'
+  el.innerHTML='<div class="whl"><span>horas</span><span>min</span><span>seg</span></div><div class="wh">'+[24,60,60].map(function(n,i){var it="";for(var k=0;k<n;k++)it+="<div>"+("0"+k).slice(-2)+"</div>";return '<div class="wsc" id="w'+i+'">'+it+'</div>'}).join("")+'</div><div class="chips" id="tpr"></div><p class="hint" style="margin:-6px 4px 8px">Mantén presionada una sugerencia para quitarla.</p><button class="p" id="tgo" style="width:100%;margin-top:6px">Iniciar</button>'
    +(isIOS()?'<button id="tck" style="width:100%;margin-top:8px">Iniciar en el reloj del iPhone</button><button id="thp" style="width:100%;margin-top:4px;background:transparent;color:var(--mut)">¿Cómo se configura?</button>':'');
   [0,1,2].forEach(function(i){var w=document.getElementById("w"+i);w.scrollTop=tv[i]*36;wMark(w,i,tv[i]);w.onscroll=function(){wMark(w,i)}});
-  [[1,"1 min"],[5,"5 min"],[10,"10 min"],[15,"15 min"],[30,"30 min"],[60,"1 hora"]].forEach(function(x){var b=document.createElement("button");b.textContent=x[1];b.onclick=function(){setTv([Math.floor(x[0]/60),x[0]%60,0])};document.getElementById("tpr").appendChild(b)});
   tpMine();
   var ss=function(){return tv[0]*3600+tv[1]*60+tv[2]};
   document.getElementById("tgo").onclick=function(){var q=ss();if(q<1){toast("Elige un tiempo");return}tStart(q)};
@@ -1332,7 +1392,22 @@ if(su==="-")out=true;CU=UL.indexOf(su)>-1?su:UL[0];
 function tpGet(){try{var a=JSON.parse(localStorage.getItem("habitos-tpr"));return Array.isArray(a)?a.filter(function(q){return q>0&&q<86400&&q%1===0}):[]}catch(e){return []}}
 function tpSet(a){try{localStorage.setItem("habitos-tpr",JSON.stringify(a))}catch(e){}}
 function tpPick(q){setTv([Math.floor(q/3600),Math.floor(q%3600/60),q%60])}
-function tpMine(){var box=document.getElementById("tpr"),first=box.firstChild;tpGet().forEach(function(q){var b=document.createElement("button"),x=document.createElement("button"),h=Math.floor(q/3600),m=Math.floor(q%3600/60),c=q%60;b.textContent=[h?h+" h":"",m?m+" min":"",c?c+" s":""].filter(Boolean).join(" ");b.onclick=function(){tpPick(q)};x.textContent="×";x.setAttribute("aria-label","Quitar "+b.textContent);x.onclick=function(){tpSet(tpGet().filter(function(v){return v!==q}));renderTmr()};box.insertBefore(b,first);box.insertBefore(x,first)})}
+var TPD=[[60,"1 min"],[300,"5 min"],[600,"10 min"],[900,"15 min"],[1800,"30 min"],[3600,"1 hora"]];
+function tpHid(){try{var a=JSON.parse(localStorage.getItem("habitos-tph"));return Array.isArray(a)?a:[]}catch(e){return[]}}
+function tpHidSet(a){try{localStorage.setItem("habitos-tph",JSON.stringify(a))}catch(e){}}
+function tpLab(q){if(q===3600)return"1 hora";var h=Math.floor(q/3600),m=Math.floor(q%3600/60),c=q%60;return[h?h+" h":"",m?m+" min":"",c?c+" s":""].filter(Boolean).join(" ")}
+function tpDel(q){tpSet(tpGet().filter(function(v){return v!==q}));if(TPD.some(function(p){return p[0]===q})){var h=tpHid();if(h.indexOf(q)<0)h.push(q);tpHidSet(h)}renderTmr()}
+function tpMine(){var box=document.getElementById("tpr");if(!box)return;box.innerHTML="";var hid=tpHid(),all=[];
+ TPD.forEach(function(p){if(p[0]===60||hid.indexOf(p[0])<0)all.push(p[0])});
+ tpGet().forEach(function(q){if(all.indexOf(q)<0)all.push(q)});
+ all.sort(function(a,b){return a-b});
+ all.forEach(function(q){var b=document.createElement("button"),lt=null,lp=false,sx=0,sy=0;b.textContent=tpLab(q);
+  b.onpointerdown=function(e){lp=false;sx=e.clientX;sy=e.clientY;clearTimeout(lt);if(q===60)return;lt=setTimeout(function(){lp=true;if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}ask("¿Quitar «"+b.textContent+"»?","Se quitará de tus sugerencias.","Quitar",function(){tpDel(q)})},550)};
+  b.onpointermove=function(e){if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>10)clearTimeout(lt)};
+  ["pointerup","pointercancel","pointerleave"].forEach(function(k){b.addEventListener(k,function(){clearTimeout(lt)})});
+  b.onclick=function(){if(lp){lp=false;return}tpPick(q)};
+  b.oncontextmenu=function(e){e.preventDefault()};
+  box.appendChild(b)})}
 function tpOpen(){document.getElementById("tph").value="";document.getElementById("tpm").value="";document.getElementById("tps").value="";document.getElementById("tpd").classList.add("on")}
 document.getElementById("tpno").onclick=function(){document.getElementById("tpd").classList.remove("on")};
 document.getElementById("tpok").onclick=function(){var q=Math.floor(+document.getElementById("tph").value||0)*3600+Math.floor(+document.getElementById("tpm").value||0)*60+Math.floor(+document.getElementById("tps").value||0);if(!(q>0&&q<86400)){toast("Escribe un tiempo válido");return}var a=tpGet();if(a.indexOf(q)<0){a.push(q);tpSet(a)}document.getElementById("tpd").classList.remove("on");renderTmr();tpPick(q)};
@@ -1424,6 +1499,86 @@ var vacia=false;try{vacia=!Object.keys(localStorage).some(function(k){return k.i
 boot();render();go("n");if(out)showLogin();
 if(vacia){var vg=function(i){return document.getElementById(i)};vg("vac").classList.add("on");vg("vaci").onclick=function(){vg("vacf").click()};vg("vacn").onclick=function(){vg("vac").classList.remove("on")};vg("vacf").onchange=function(){if(this.files[0]){vg("vac").classList.remove("on");importAll(this.files[0])}this.value=""}}
 setTimeout(function(){checkNotes();bkCheck()},1500);
+/* ===== v12: botón único, encabezado compacto, sin zoom ===== */
+var FXO=false,cmp=false,lastY=0;
+IC.fxh=C(12,12,9)+"M9 12l2 2l4-4";
+function fxList(){var N=["Nota","note",function(){openNote(null)}];
+ if(tab==="h")return[["Hábitos sugeridos","star",function(){sugOpen(true)}],N,["Tarea rápida","bolt",function(){quick(true)}],["Hábito","fxh",function(){sheet(true)}]];
+ if(tab==="n"){var fs=document.getElementById("fabs"),on=(S&&S.skd&&(S.skd[T()]||[]).length>0);return[[on?"Reactivar hoy":"Saltar día",on?"undo":"skip",function(){if(fs&&fs.onclick)fs.onclick()}],N,["Tarea rápida","bolt",function(){quick(true)}]]}
+ if(tab==="t")return[["Nota","note",function(){openNote(null)}]];
+ if(tab==="m"){if(TM.st!=="idle")return[];return[N,["Nueva sugerencia","clock",function(){tpOpen()}]]}
+ return[]}
+function fxClose(){FXO=false;var x=document.getElementById("fx");if(x)x.classList.remove("open");var b=document.getElementById("fxb");if(b)b.classList.remove("on");var f=document.getElementById("fab");if(f)f.setAttribute("aria-expanded","false")}
+function fxOpen(L){var m=document.getElementById("fxm");m.innerHTML="";L.forEach(function(it,i){var b=document.createElement("button");b.className="fxi";b.style.setProperty("--i",L.length-1-i);b.innerHTML="<span>"+esc(it[0])+"</span><i>"+ic(it[1],18)+"</i>";b.onclick=function(){fxClose();it[2]()};m.appendChild(b)});
+ FXO=true;document.getElementById("fx").classList.add("open");document.getElementById("fxb").classList.add("on");document.getElementById("fab").setAttribute("aria-expanded","true")}
+function fxSync(){var x=document.getElementById("fx");if(!x)return;fxClose();var L=fxList();x.style.display=L.length?"":"none";x.classList.remove("fxh")}
+document.getElementById("fxb").onclick=fxClose;
+function cmpSet(v){var t=document.querySelector("#v1 .top");if(!t||v===cmp)return;if(v){var h0=t.offsetHeight;t.classList.add("cmp");t.style.setProperty("--cmpd",Math.max(0,h0-t.offsetHeight)+"px")}else{t.classList.remove("cmp");t.style.removeProperty("--cmpd")}cmp=v}
+window.addEventListener("scroll",function(){var y=window.pageYOffset||0,dy=y-lastY;if(y<=10){lastY=y;var x0=document.getElementById("fx");if(x0)x0.classList.remove("fxh");if(tab==="h")cmpSet(false);return}
+ if(Math.abs(dy)<8)return;lastY=y;var x=document.getElementById("fx");
+ if(dy>0){if(x&&y>60){x.classList.add("fxh");fxClose()}if(tab==="h"&&y>70)cmpSet(true)}
+ else{if(x)x.classList.remove("fxh");if(tab==="h")cmpSet(false)}},{passive:true});
+["gesturestart","gesturechange","gestureend"].forEach(function(k){document.addEventListener(k,function(e){e.preventDefault()},{passive:false})});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+fxSync();
+/* ===== v13: sonidos, deslizar, completadas, notas ===== */
+var SNDL=[["pay","Pago (estilo Apple Pay)"],["campana","Campana"],["gota","Gota"],["arpegio","Arpegio"],["digital","Digital"],["suave","Suave"],["alarma","Alarma clásica"],["off","Silencio"]];
+function audioCtx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function playSnd(id){if(!id||id==="off")return;var c=audioCtx();if(!c)return;var t0=c.currentTime+.02;
+ function tone(f,st,d,ty,v,f2){var o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t0+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+st+d);g.gain.setValueAtTime(0.0001,t0+st);g.gain.exponentialRampToValueAtTime(v||.2,t0+st+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+st+d);o.connect(g);g.connect(c.destination);o.start(t0+st);o.stop(t0+st+d+.05)}
+ if(id==="pay"){tone(1568,0,.22,"sine",.2);tone(3136,0,.14,"sine",.05);tone(2093,.1,.5,"sine",.22);tone(4186,.1,.3,"sine",.05)}
+ else if(id==="campana"){[[880,1],[2430,.35],[3520,.18]].forEach(function(p){tone(p[0],0,1.3,"sine",.2*p[1])})}
+ else if(id==="gota"){tone(1500,0,.22,"sine",.25,520);tone(900,.2,.18,"sine",.08,420)}
+ else if(id==="arpegio"){[523,659,784,1046].forEach(function(f,i){tone(f,i*.11,.4,"triangle",.18)})}
+ else if(id==="digital"){[0,.15,.3].forEach(function(s){tone(1000,s,.09,"square",.09)})}
+ else if(id==="suave"){tone(659,0,.7,"triangle",.2);tone(523,.28,.9,"triangle",.2)}
+ else if(id==="alarma"){[0,.25,.5,.75].forEach(function(s){tone(880,s,.16,"sine",.22)})}}
+["touchstart","pointerdown","click"].forEach(function(k){document.addEventListener(k,function f(){audioCtx();},{once:false,passive:true,capture:true})});
+function sndHtml(){var opt=function(v){return SNDL.map(function(x){return'<option value="'+x[0]+'"'+(v===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("")};
+ return'<div class="sc">'+[["snA","Cronómetro de actividades"],["snT","Temporizador"],["snN","Recordatorios de notas"]].map(function(x){return'<div class="sr"><span>'+x[1]+'</span><span class="snd"><select id="'+x[0]+'" aria-label="'+x[1]+'">'+opt(CFG[x[0]])+'</select><button class="pg" data-snp="'+x[0]+'" aria-label="Escuchar">'+PLAY.replace('width="22" height="22"','width="16" height="16"')+'</button></span></div>'}).join("")+'</div><p class="stt">Estos sonidos suenan con la app abierta. Con el teléfono bloqueado, iOS no deja que una página web haga ruido: para eso usa «Iniciar en el reloj del iPhone» en el Temporizador.</p>'}
+document.getElementById("setx").addEventListener("change",function(e){var k=e.target.id;if(k==="snA"||k==="snT"||k==="snN"){CFG[k]=e.target.value;cfgSave();playSnd(CFG[k])}});
+document.getElementById("setx").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-snp]");if(b)playSnd(CFG[b.dataset.snp])});
+var ENDN={};
+function actEnd(){if(out||!S||!S.timers)return;var now=Date.now();S.habits.forEach(function(h){var e=S.timers[h.id];if(!e||e>now)return;var k=CU+":"+h.id+":"+e;if(ENDN[k])return;ENDN[k]=1;if(now-e>120000)return;playSnd(CFG.snA);if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(x){}if(document.hidden)notify("Actividad terminada",h.name,"fin-"+h.id);else toast("Actividad terminada: "+h.name)})}
+/* desmarcar */
+function unmarkPeriod(h){var p=h.freq==="anual"?4:h.freq==="mensual"?7:0,ks=h.log.filter(function(k){return p?k.slice(0,p)===T().slice(0,p):wk().indexOf(k)>-1}).sort(),k=ks[ks.length-1];if(!k)return false;h.log.splice(h.log.lastIndexOf(k),1);if(h.tm&&h.log.indexOf(k)<0)delete h.tm[k];save();return true}
+function undoDone(h){var up=undoPoint();if(nToday(h)>0)unmark(h);else if(!unmarkPeriod(h))return;render();up("«"+h.name+"» desmarcada")}
+var gC=true,CDI=[],lastCd="";try{gC=localStorage.getItem("habitos-cdo")!=="0"}catch(e){}
+function renderCdn(){var h=document.getElementById("cdh"),b=document.getElementById("cdn");if(!h||!b||!S)return;
+ CDI=S.habits.filter(function(x){return isDue(x)&&isDone(x)});
+ var sig=CDI.map(function(x){return x.id+":"+nToday(x)+":"+x.name}).join("|")+gC;if(sig===lastCd)return;lastCd=sig;
+ h.innerHTML=CDI.length?gh("c","Completadas hoy",CDI.length,gC):"";b.style.display=CDI.length&&gC?"":"none";
+ if(CDI.length)h.firstChild.onclick=function(){gC=!gC;try{localStorage.setItem("habitos-cdo",gC?"1":"0")}catch(e){}renderCdn()};
+ b.innerHTML=CDI.map(function(x,i){var t=x.tm&&x.tm[T()],d=t?new Date(t):null;return'<div class="row done"><div class="hic">'+ic(x.icon||guess(x.name),22)+'</div><div class="info"><b>'+esc(x.name)+'</b><span>Completada'+(d?" · "+hhmm(d.getHours()*60+d.getMinutes()):"")+'</span></div><button class="pg" data-i="'+i+'" aria-label="Desmarcar «'+esc(x.name)+'»">'+ic("undo",16)+'</button></div>'}).join("");
+ [].forEach.call(b.querySelectorAll(".pg"),function(x){x.onclick=function(){undoDone(CDI[+x.dataset.i])}})}
+/* eliminar hábito con confirmación */
+function askDelHabit(h){ask("¿Eliminar «"+h.name+"» para siempre?","Se borra el hábito y todo su historial. Si te equivocas, puedes deshacerlo unos segundos.","Eliminar",function(){var up=undoPoint();S.habits=S.habits.filter(function(x){return x!==h});if(S.timers)delete S.timers[h.id];save();lastNow="";render();up("«"+h.name+"» eliminado")});document.getElementById("dly").style.cssText="width:100%;background:#d9473a;color:#fff"}
+/* deslizar a la izquierda para eliminar */
+var SWO=null;
+function swipeDel(el,label,fn){var w=document.createElement("div");w.className="swp";var b=document.createElement("button");b.className="swd";b.textContent=label;b.setAttribute("aria-label",label);w.appendChild(b);w.appendChild(el);
+ var W=90,x0=0,y0=0,pos=0,drag=false,dead=false,id=null,open=false,moved=false;
+ function set(v,anim){pos=v;el.style.transition=anim?"transform .22s ease":"none";el.style.transform=v?"translateX("+v+"px)":"";b.style.opacity=v<0?"1":"0"}
+ function close(){open=false;set(0,true);if(SWO===api)SWO=null}
+ var api={close:close};
+ el.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;if(SWO&&SWO!==api)SWO.close();x0=e.clientX;y0=e.clientY;drag=false;dead=false;moved=false;id=e.pointerId});
+ el.addEventListener("pointermove",function(e){if(e.pointerId!==id||dead)return;var mx=e.clientX-x0,my=e.clientY-y0;
+  if(!drag){if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){dead=true;return}if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.4){drag=true;try{el.setPointerCapture(id)}catch(x){}}else return}
+  moved=true;set(Math.max(-W-24,Math.min(0,(open?-W:0)+mx)),false)});
+ function end(e){if(e.pointerId!==id)return;if(drag){open=pos<-W/2;set(open?-W:0,true);SWO=open?api:null}id=null;drag=false}
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+ w.addEventListener("click",function(e){if(moved){moved=false;e.stopPropagation();e.preventDefault();return}if(open&&!(e.target.closest&&e.target.closest(".swd"))){e.stopPropagation();e.preventDefault();close()}},true);
+ b.onclick=function(){close();fn()};
+ return w}
+/* deslizar entre pestañas (desde zona vacía, encabezado o bordes) */
+var TABO=["h","n","m","t","p"],tsx=0,tsy=0,tst=0,tsok=false;
+function swTab(d){var i=TABO.indexOf(tab)+d;if(i<0||i>=TABO.length)return;go(TABO[i]);var a=document.querySelector(".app:not([style*='display: none'])");if(a){a.classList.remove("swl","swr");void a.offsetWidth;a.classList.add(d>0?"swl":"swr");setTimeout(function(){a.classList.remove("swl","swr")},260)}}
+document.addEventListener("touchstart",function(e){tsok=false;if(e.touches.length!==1||out)return;if(document.querySelector(".sh.on,.dlg.on,.ov.on,#fx.open"))return;var t=e.target,c=e.touches[0];tsx=c.clientX;tsy=c.clientY;tst=Date.now();
+ var edge=tsx<28||tsx>window.innerWidth-28;if(t.closest&&t.closest(".wsc,input,textarea,select,[contenteditable]"))return;if(t.closest&&t.closest(".swp")&&!edge)return;tsok=true},{passive:true});
+document.addEventListener("touchend",function(e){if(!tsok)return;tsok=false;var c=e.changedTouches[0],dx=c.clientX-tsx,dy=c.clientY-tsy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-tst<700)swTab(dx<0?1:-1)},{passive:true});
+/* notas: guardar y eliminar desde la barra */
+document.getElementById("snok").onclick=function(){if(saveNote())toast("Nota guardada")};
+document.getElementById("ndl").onclick=function(){ask("¿Eliminar esta nota?","Si te equivocas, puedes deshacerlo unos segundos.","Eliminar",function(){document.getElementById("snd").onclick()});document.getElementById("dly").style.cssText="width:100%;background:#d9473a;color:#fff"};
+if(tab==="n")renderCdn();
 </script>
 </body>
 </html>
