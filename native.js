@@ -87,7 +87,34 @@
     }).then(function () { sig = s; }).catch(function () {}).then(function () { busy = false; });
   }
 
-  function tick() { mirror(); plan(); }
+  /* Plugins de interfaz */
+  var P = C.Plugins, lastSt = "", lastBg = -1;
+  function quiet(r) { if (r && r.catch) r.catch(function () {}); }
+  if (P.ScreenOrientation) quiet(P.ScreenOrientation.lock({ orientation: "portrait" }));
+  if (P.Keyboard) quiet(P.Keyboard.setAccessoryBarVisible({ isVisible: true }));
+  if (P.Clipboard) try {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+      writeText: function (t) { return P.Clipboard.write({ string: String(t) }); },
+      readText: function () { return P.Clipboard.read().then(function (r) { return r.value; }); }
+    } });
+  } catch (e) {}
+  function chrome() {
+    /* Barra de estado según el fondo del tema */
+    var m = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().match(/^#([0-9a-f]{6})$/i);
+    if (P.StatusBar && m && m[1] !== lastSt) {
+      var n = parseInt(m[1], 16), lum = (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114;
+      lastSt = m[1];
+      quiet(P.StatusBar.setStyle({ style: lum < 128 ? "DARK" : "LIGHT" }));
+    }
+    /* Número en el icono: hábitos pendientes de hoy */
+    if (P.Badge && S) {
+      var c = out ? 0 : S.habits.filter(function (h) { return isDue(h) && !isDone(h); }).length;
+      if (c !== lastBg) { lastBg = c; quiet(P.Badge.set({ count: c })); }
+    }
+  }
+  if (P.App) quiet(P.App.addListener("appStateChange", function () { tick(); }));
+
+  function tick() { mirror(); plan(); chrome(); }
   restore();
   setInterval(tick, 3000);
   document.addEventListener("visibilitychange", tick);
