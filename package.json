@@ -4,7 +4,8 @@
   "private": true,
   "description": "Mis hábitos - app iOS (Capacitor)",
   "scripts": {
-    "sync": "cap sync ios"
+    "sync": "cap sync ios",
+    "capacitor:sync:after": "node iconos.js"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",

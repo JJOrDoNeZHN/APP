@@ -1706,6 +1706,114 @@ document.getElementById("nun").onkeydown=function(e){if(e.key==="Enter"){e.preve
 document.getElementById("nu").onclick=function(e){if(e.target===this)this.classList.remove("on")};
 if(tab==="n")renderCdn();
 </script>
+<script>
+/* Extras: temas, apariencias de reloj, avatares, sonidos y ajustes */
+(function () {
+var R = document.documentElement, $ = function (s) { return document.querySelector(s); };
+function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function style(id, css) { var s = document.getElementById(id); if (!s) { s = document.createElement("style"); s.id = id; document.head.appendChild(s); } s.textContent = css; }
+function btn(t, fn, css) { var b = document.createElement("button"); b.textContent = t; b.onclick = fn; if (css) b.style.cssText = css; return b; }
+function box(parent, title) { var d = document.createElement("details"), s = document.createElement("summary"), g = document.createElement("div"); s.textContent = title; s.style.cssText = "padding:14px 4px;font-weight:600"; g.style.cssText = "display:flex;flex-wrap:wrap;gap:8px"; d.appendChild(s); d.appendChild(g); if (parent) parent.appendChild(d); return g; }
+
+/* Temas: nombre,fondo,tarjeta,texto,color1,color2 */
+var T = ("Noche,101114,1c1e23,f2f3f5,6ea8fe,9b7bff|Día,f6f7f9,ffffff,1b1d21,2f6fed,6a4df0|Grafito,17181a,25272a,ececec,c9ced6,8b929c|Nieve,fdfdff,f0f1f6,20222b,4b5563,111827|Menta,effaf5,ffffff,12352a,0f9d73,3ec9a7|Lavanda,f5f1fe,ffffff,2d2346,7c5cd6,b07cf0|Durazno,fff3ec,ffffff,43261a,e2673b,f29a5a|Cielo,eef7ff,ffffff,10324d,1583d6,37b6e9|Rosa,fff0f6,ffffff,4a1630,d6336c,f783ac|Limón,fbfce8,ffffff,333512,6b8e00,a8c400|Arena,f4ecdf,fffaf2,3b3022,9a6b2f,c99a54|Vino,1f0b12,33141f,fbe9ee,e0526f,a3324f|Selva,0c1a10,16291b,e7f5ea,58c46b,b5d44a|Abismo,050b1a,0e1830,e6eeff,3d7bff,22d3ee|Uva,150c22,241636,f1e8ff,a855f7,ec4899|Lava,190a07,2b130e,ffece6,ff5a36,ffb020|Cyber,09090f,14141f,e8fbff,00e5ff,ff2bd6|Matrix,000a02,05170a,c8ffd4,00d95a,7dff9f|Oro,14110a,231e12,fbf3df,e5b93c,b8860b|Café,1c130e,2c1f17,f5e9df,c98b5e,8d5a3b|Coral,fff5f3,ffffff,4b1f1a,ff6b5e,ff9f7a|Turquesa,062022,0d3236,e2fbfb,2dd4bf,0ea5a5|Chicle,fdf0ff,ffffff,3f1747,c026d3,38bdf8|Otoño,211409,35210f,ffeedb,e8862a,b4451f|Invierno,e9f0f6,ffffff,17283a,33658a,86bbd8|Sakura,fff6f8,ffffff,4a2b35,e56b8a,f4a6b8|Neón,0b0614,170d29,f5f0ff,b6ff00,00f0a0|Ébano,000000,111111,ffffff,ff9f0a,ff375f|Papel,f7f4ea,fffdf6,2b2b28,3f3f3a,77776c|Aurora boreal,041318,0b252c,e5fff8,5eead4,a78bfa|Android,f7f9ff,e8eefc,1a1c1e,3b6b00,67a300|iOS,f2f2f7,ffffff,000000,007aff,5ac8fa|Windows,eef4fb,ffffff,1b1b1b,0067c0,4cc2ff|Mac,ececec,fafafa,1d1d1f,0a84ff,bf5af2|Linux,300a24,42163a,f2f2f2,e95420,77216f").split("|").map(function (s) { return s.split(","); });
+var OS = { Android: "button{border-radius:999px!important}body,button{font-family:Roboto,system-ui,sans-serif}", iOS: "button{border-radius:14px!important}", Windows: "button,.row,.sc{border-radius:4px!important}body,button{font-family:'Segoe UI',system-ui,sans-serif}", Mac: "button,.row,.sc{border-radius:8px!important}", Linux: "button,.row,.sc{border-radius:6px!important}body,button{font-family:Ubuntu,system-ui,sans-serif}" };
+function lum(h) { var n = parseInt(h, 16); return (n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114; }
+function theme(name) {
+  put("habitos-tema", name);
+  var t = T.filter(function (x) { return x[0] === name; })[0];
+  if (!t) return style("x-tema", "");
+  var dark = lum(t[1]) < 128, v = { bg: "#" + t[1], bgf: "#" + t[1], card: "#" + t[2], cardg: "#" + t[2], ink: "#" + t[3], mut: "#" + t[3] + "b0", trk: "#" + t[3] + "22", bd: "#" + t[3] + "1f", ac: "#" + t[4], acg: "linear-gradient(135deg,#" + t[4] + ",#" + t[5] + ")", onac: lum(t[4]) > 150 ? "#111" : "#fff" };
+  style("x-tema", ":root:root:root{" + Object.keys(v).map(function (k) { return "--" + k + ":" + v[k]; }).join(";") + ";color-scheme:" + (dark ? "dark" : "light") + "}" + (OS[name] || ""));
+}
+var apply = window.applyPal;
+window.applyPal = function (id) { theme(""); apply(id); };
+
+/* 30 apariencias: 6 formas x 5 colores, por separado para cada reloj */
+var F = [["Clásico", "stroke-width:2.5"], ["Grueso", "stroke-width:7"], ["Puntos", "stroke-width:6;stroke-linecap:round;stroke-dasharray:0.1 40"], ["Fino", "stroke-width:1"], ["Píldoras", "stroke-width:5;stroke-linecap:round"], ["Doble", "stroke-width:3;stroke-dasharray:6 3"]];
+var C = [["tema", "stroke:var(--ac)"], ["neón", "stroke:var(--ac);filter:drop-shadow(0 0 4px var(--ac))"], ["mono", "stroke:var(--ink)"], ["cálido", "stroke:#ff8a3d"], ["frío", "stroke:#35c2ff"]];
+var CLK = { tmp: ["#sgt2"], act: ["#sgn", "#sgo"] };
+function clocks() {
+  style("x-reloj", Object.keys(CLK).map(function (k) {
+    var v = get("habitos-reloj-" + k); if (!v) return "";
+    var p = v.split("-");
+    return CLK[k].map(function (s) { return s + " .tl{" + (F[p[0]][1] + ";" + C[p[1]][1]).replace(/;/g, "!important;") + "!important}"; }).join("");
+  }).join(""));
+}
+
+/* Sonidos: 60 combinaciones generadas */
+var W = [["Campanilla", "sine"], ["Flauta", "triangle"], ["Arcade", "square"], ["Sintetizador", "sawtooth"], ["Burbujas", "sine"], ["Arpa", "triangle"]];
+var M = [[0, 4, 7], [0, 7, 12], [12, 7, 4, 0], [0, 0, 12], [0, 3, 7, 10], [0, 5, 9, 12, 17], [7, 0], [0, 2, 4, 5, 7], [12, 0, 12, 0], [0, 4, 7, 11, 14]];
+var add = [];
+W.forEach(function (w, i) { M.forEach(function (m, j) { add.push(["x" + (i * 10 + j), w[0] + " " + (j + 1)]); }); });
+Array.prototype.splice.apply(SNDL, [SNDL.length - 1, 0].concat(add));
+var base = window.playSnd;
+window.playSnd = function (id) {
+  if (!/^x\d+$/.test(id || "")) return base(id);
+  var c = audioCtx(); if (!c) return;
+  var n = +id.slice(1), w = Math.floor(n / 10), step = [.14, .2, .09, .12, .07, .1][w];
+  M[n % 10].forEach(function (s, i) {
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + .02 + i * step, f = [660, 523, 440, 330, 880, 392][w] * Math.pow(2, s / 12);
+    o.type = W[w][1]; o.frequency.setValueAtTime(f, t); if (w === 4) o.frequency.exponentialRampToValueAtTime(f * 1.6, t + .1);
+    g.gain.setValueAtTime(w === 2 || w === 3 ? .08 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + (w === 4 ? .15 : .5));
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .55);
+  });
+};
+try { var cfg = JSON.parse(get("habitos-cfg")); ["snA", "snT", "snN"].forEach(function (k) { if (/^x\d+$/.test(cfg[k])) CFG[k] = cfg[k]; }); } catch (e) {}
+
+/* Paneles en Apariencia */
+var ap = $("#apth");
+if (ap) {
+  var top = document.createElement("div"); ap.insertBefore(top, ap.firstChild);
+  top.appendChild(btn("Modo oscuro / claro", function () { theme(get("habitos-tema") === "Noche" ? "Día" : "Noche"); }, "width:100%"));
+  var g = box(top, "30 temas y estilos de sistema");
+  g.appendChild(btn("Original", function () { theme(""); }));
+  T.forEach(function (t) { g.appendChild(btn(t[0], function () { theme(t[0]); }, "background:#" + t[1] + ";color:#" + t[3] + ";border:3px solid #" + t[4])); });
+  [["tmp", "Apariencia del temporizador"], ["act", "Apariencia del cronómetro de actividades"]].forEach(function (k) {
+    var g = box(top, k[1]);
+    F.forEach(function (f, i) { C.forEach(function (c, j) { g.appendChild(btn(f[0] + " " + c[0], function () { put("habitos-reloj-" + k[0], i + "-" + j); clocks(); toast("Apariencia guardada"); })); }); });
+  });
+}
+
+/* 100 avatares originales para el perfil */
+var AV = Array.from(new Intl.Segmenter().segment("🧙🧝🧛🧜🧚🦸🦹🥷🤴👸🧑‍🚀🧑‍🎤🧑‍💻🧑‍🍳🧑‍🔬🧑‍🎨🧑‍🚒🧑‍✈️🕵️💂🤖👾👽👻🎃💀🤠🥸🤓😎🐉🦄🦖🦕🐙🦊🐺🦁🐯🐼🐨🐸🐵🐧🦉🦅🦈🐬🐳🐢🐍🦂🕷️🦋🐝🐶🐱🐭🐹🐰🐻🐮🐷🐔🦇🐗🐴🦓🦒🐘🦏🐊🚀🛸⚔️🛡️🏹🔮🎮🕹️🎬🍿🎭🎸🥁⚽🏀🥊🛹🏆👑💎🔥⚡🌙⭐🌈🌵🍄🍕🌋🪐")).map(function (x) { return x.segment; });
+var ed = $("#p-ed");
+if (ed) {
+  var ag = box(ed, "Elegir avatar");
+  AV.forEach(function (a, i) {
+    ag.appendChild(btn(a, function () {
+      var cv = document.createElement("canvas"), x = cv.getContext("2d"); cv.width = cv.height = 192;
+      x.fillStyle = "hsl(" + (i * 47) % 360 + ",60%,72%)"; x.fillRect(0, 0, 192, 192);
+      x.font = "120px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(a, 96, 104);
+      S.profile.photo = cv.toDataURL("image/png"); save(); render(); renderProf(); toast("Avatar guardado");
+    }, "width:52px;height:52px;padding:0;font-size:28px"));
+  });
+}
+
+/* El icono elegido se ve dentro de la app */
+var h1 = $("#v1 h1") || $("h1"), logo = document.createElement("img"), show = window.icoShow;
+logo.alt = ""; logo.style.cssText = "width:34px;height:34px;border-radius:9px;vertical-align:middle;margin-right:10px";
+logo.src = get("habitos-ico") || "icon-192.png";
+if (h1) h1.insertBefore(logo, h1.firstChild);
+window.icoShow = function (u) { show(u); };
+var saveIco = window.icoSave;
+window.icoSave = function () { saveIco(); logo.src = get("habitos-ico") || "icon-192.png"; };
+var ib = $("#icosave"); if (ib) ib.onclick = window.icoSave;
+
+/* Cancelar recordatorio de nota */
+var ok = $("#nalo");
+if (ok) ok.parentNode.appendChild(btn("Cancelar recordatorio", function () { if (nQ) { nQ.rem = 0; nQ.rd = false; save(); } $("#nalx").click(); toast("Recordatorio cancelado"); }, "width:100%;margin-top:8px"));
+
+/* Sin botón de probar alarma */
+function clean() { [].forEach.call(document.querySelectorAll("button"), function (b) { if (/^probar (la )?alarma/i.test(b.textContent.trim())) b.remove(); }); }
+new MutationObserver(clean).observe(document.body, { childList: true, subtree: true }); clean();
+
+/* Barras de atrás, editar y guardar fijas */
+style("x-fijo", ".sh .tb,#v2 .tb,#v5 .tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-top:6px;padding-bottom:6px}");
+theme(get("habitos-tema")); clocks();
+})();
+</script>
 <script src="native.js"></script>
 </body>
 </html>

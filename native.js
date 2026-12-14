@@ -114,6 +114,64 @@
   }
   if (P.App) quiet(P.App.addListener("appStateChange", function () { tick(); }));
 
+  /* Sonidos nativos: convierte los sonidos de la app a WAV y los reproduce con Native Audio */
+  var NA = P.NativeAudio, loaded = {};
+  if (NA && FS) {
+    var synth = window.playSnd, realCtx = window.audioCtx;
+    var wav = function (buf) {
+      var d = buf.getChannelData(0), v = new DataView(new ArrayBuffer(44 + d.length * 2)), str = "";
+      var tag = function (o, t) { for (var i = 0; i < 4; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+      tag(0, "RIFF"); v.setUint32(4, 36 + d.length * 2, true); tag(8, "WAVE"); tag(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, buf.sampleRate, true);
+      v.setUint32(28, buf.sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); tag(36, "data"); v.setUint32(40, d.length * 2, true);
+      for (var i = 0; i < d.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i])) * 32767, true);
+      var b = new Uint8Array(v.buffer);
+      for (var j = 0; j < b.length; j++) str += String.fromCharCode(b[j]);
+      return btoa(str);
+    };
+    window.playSnd = function (id) {
+      if (!id || id === "off" || id.indexOf("c:") === 0) return synth(id);
+      if (loaded[id]) return quiet(NA.play({ assetId: id }));
+      var off = new OfflineAudioContext(1, 44100 * 3, 44100), file = { path: "snd-" + id + ".wav", directory: "CACHE" };
+      window.audioCtx = function () { return off; };
+      try { synth(id); } finally { window.audioCtx = realCtx; }
+      off.startRendering()
+        .then(function (buf) { return FS.writeFile(Object.assign({ data: wav(buf) }, file)); })
+        .then(function () { return FS.getUri(file); })
+        .then(function (u) { return NA.preload({ assetId: id, assetPath: u.uri, isUrl: true }); })
+        .then(function () { loaded[id] = true; return NA.play({ assetId: id }); })
+        .catch(function () { synth(id); });
+    };
+  }
+
+  /* Botón para copiar la nota abierta */
+  var bar = document.querySelector("#sn .tb"), note = document.getElementById("ned") || document.querySelector("#sn [contenteditable]");
+  if (bar && note && P.Clipboard) {
+    var cp = document.createElement("button");
+    cp.textContent = "Copiar";
+    cp.onclick = function () { quiet(P.Clipboard.write({ string: note.innerText })); toast("Nota copiada"); };
+    bar.appendChild(cp);
+  }
+
+  /* Icono de la pantalla de inicio */
+  var panel = document.getElementById("apic"), AI = P.AppIcon;
+  if (panel && AI) {
+    var box = document.createElement("div");
+    box.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;margin:12px 0";
+    box.innerHTML = "<b style='width:100%'>Icono en la pantalla de inicio</b>";
+    [0, 1, 2, 3, 4, 5, 6].forEach(function (i) {
+      var b = document.createElement("button");
+      b.style.cssText = "width:58px;height:58px;padding:0;border-radius:14px;overflow:hidden;font-size:11px";
+      b.innerHTML = i ? "<img alt='Icono " + i + "' src='icono-" + i + ".png' width='58' height='58'>" : "Original";
+      b.onclick = function () {
+        (i ? AI.change({ name: "Icono" + i, suppressNotification: false }) : AI.reset({ suppressNotification: false }))
+          .catch(function () { toast("No se pudo cambiar el icono"); });
+      };
+      box.appendChild(b);
+    });
+    panel.insertBefore(box, panel.firstChild);
+  }
+
   function tick() { mirror(); plan(); chrome(); }
   restore();
   setInterval(tick, 3000);
