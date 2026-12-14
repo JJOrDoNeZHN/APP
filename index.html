@@ -548,6 +548,16 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .swc .swx{left:15px;right:auto;width:60px;border-radius:50%}
 .npin{display:inline-block;vertical-align:-2px;margin-right:6px;color:var(--ac)}
 #qmd{margin-top:2px}
+
+/* ===== v17: notas con teclado estable (como Notas de iPhone) ===== */
+html.snon,html.snon body{overflow:hidden;overscroll-behavior:none}
+#sn.on{position:fixed;left:0;right:0;top:0;bottom:0;overflow:hidden}
+#sn>div{padding-bottom:90px!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#sn.pn>div{padding-bottom:310px!important}
+#sn.kbo #nbar{padding-bottom:6px;box-shadow:none;border-radius:0}
+#sn.kbo>div{padding-bottom:64px!important}
+#sn.kbo.pn>div{padding-bottom:290px!important}
+#sn .tb{position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:8px;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1485,7 +1495,12 @@ function cleanHtml(h){var src=new DOMParser().parseFromString(String(h),"text/ht
  num.onchange=function(){size(+num.value)};num.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();num.blur()}};num.onfocus=function(){setTimeout(function(){num.select()},0)};
  g("nmn").onclick=function(){size(+num.value-1)};g("nmx").onclick=function(){size(+num.value+1)};
  [].forEach.call(document.querySelectorAll("#ntb button,#npn [data-c]"),function(x){x.addEventListener("click",function(){setTimeout(sync,0)})});
- if(window.visualViewport){var kb=function(){var v=window.visualViewport;var k=Math.max(0,innerHeight-v.height-v.offsetTop)+"px";g("sn").style.setProperty("--kb",k);document.documentElement.style.setProperty("--kb",k)};visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
+ if(window.visualViewport){var sn0=g("sn"),kb=function(){var v=window.visualViewport,n=Math.max(0,innerHeight-v.height-v.offsetTop),k=n+"px";sn0.style.setProperty("--kb",k);document.documentElement.style.setProperty("--kb",k);
+  /* la hoja de notas se ajusta exactamente al área visible: al abrir el teclado el encabezado no se mueve */
+  if(sn0.classList.contains("on")){sn0.style.top=v.offsetTop+"px";sn0.style.height=v.height+"px";sn0.style.bottom="auto";sn0.classList.toggle("kbo",n>80);if(window.scrollY)window.scrollTo(0,0)}else{sn0.style.top="";sn0.style.height="";sn0.style.bottom=""}};
+  visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb);window.addEventListener("scroll",function(){if(sn0.classList.contains("on"))kb()});
+  ed.addEventListener("focus",function(){kb();setTimeout(kb,120);setTimeout(kb,350)});ed.addEventListener("blur",function(){setTimeout(kb,120)});
+  new MutationObserver(function(){var on=sn0.classList.contains("on");document.documentElement.classList.toggle("snon",on);[].forEach.call(document.querySelectorAll(".app,.dock,#fabn,#fabs"),function(x){if(on)x.setAttribute("inert","");else x.removeAttribute("inert")});kb()}).observe(sn0,{attributes:true,attributeFilter:["class"]})}
  function mark(){if(fs)[].forEach.call(ed.querySelectorAll("font[size]:not([data-fs])"),function(f){f.setAttribute("data-fs",fs);[].forEach.call(f.querySelectorAll("[data-fs]"),function(x){x.removeAttribute("data-fs")})})}
  ed.addEventListener("input",mark);
  g("nck").onclick=function(){back();var b=block();if(!b){document.execCommand("formatBlock",false,"div");b=block()}if(!b)return;if(b.hasAttribute("data-c"))b.removeAttribute("data-c");else b.setAttribute("data-c","0")};
