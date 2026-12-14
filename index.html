@@ -541,7 +541,11 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 /* ===== v14 ===== */
 .dlg{padding-bottom:var(--kb,0px)}
 .dlg>div{max-height:calc(92vh - var(--kb,0px))}
-.swx{right:90px;width:90px;border-radius:0;background:var(--ac);color:var(--onac)}
+.swx{left:0;right:auto;width:90px;border-radius:20px 0 0 20px;background:var(--ac);color:var(--onac)}
+.swc .swd{top:50%;bottom:auto;width:60px;height:60px;margin-top:-30px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;line-height:1}
+.swc .swd svg{flex:none}
+.swc .swd:not(.swx){right:15px}
+.swc .swx{left:15px;right:auto;width:60px;border-radius:50%}
 .npin{display:inline-block;vertical-align:-2px;margin-right:6px;color:var(--ac)}
 #qmd{margin-top:2px}
 </style>
@@ -561,13 +565,13 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   <div id="p-lg" style="display:none;margin-top:14px"></div>
   <div id="p-aj" style="display:none;margin-top:4px"><div class="tb" style="margin-bottom:10px"><button class="ic" id="ajb" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="ajt" style="font-size:18px;font-weight:600">Ajustes</h2></div><div id="ajm"></div><div id="apar" style="display:none"><div class="tabs" id="aptabs" style="margin:0 0 14px"><button class="on" data-a="t">Tema</button><button data-a="i">Icono</button></div><div id="apic" hidden><div class="icv"><img id="icp" alt="Icono elegido"><b>Vista previa</b><button class="p" id="icosave" type="button" style="margin-left:auto;padding:9px 15px;min-height:40px;font-size:13px">Guardar</button></div><p class="hint">Si ya instalaste la app, primero haz una copia de seguridad. Luego quítala de la pantalla de inicio, vuelve a añadirla e importa la copia.</p><div id="icc"></div><div id="icg"></div></div><div id="apth"><p class="hint">Elige la paleta que más te guste. Se guarda en este dispositivo.</p><div class="pals" id="pals"></div></div></div><div id="setx" style="display:none"></div></div>
   <div id="p-ed" style="display:none;margin-top:18px">
+    <div class="tb" style="margin-bottom:6px"><h2 style="font-size:18px;font-weight:600">Mi perfil</h2><button class="ic p" id="svp" aria-label="Guardar perfil" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
       <div class="av big" id="av2"></div>
       <button id="chp">Cambiar foto</button><input type="file" id="ph" accept="image/*" hidden>
       <button id="rmp" style="background:transparent;color:var(--mut);min-height:36px">Quitar foto</button>
     </div>
     <div class="fld"><label for="pnm">Nombre</label><input id="pnm" maxlength="30"></div>
-    <button class="p" id="svp" style="width:100%">Guardar</button>
     <button id="test" style="width:100%;margin-top:10px;background:transparent;color:var(--mut)">Probar alarma</button>
   </div>
 </div>
@@ -580,7 +584,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </div>
 <div class="app" id="v4" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 14px"><h1 style="font-size:28px;font-weight:600;margin:0">Notas</h1></div><div id="nlist"></div></div>
 <div class="app" id="v5" style="display:none"><h1 style="font-size:28px;font-weight:600;margin:0 0 6px">Temporizador</h1><div id="tbody"></div></div>
-<div class="dlg" id="tpd"><div><h2>Nueva sugerencia</h2><div class="tpw"><label class="tpf"><input id="tph" type="number" min="0" max="23" inputmode="numeric" placeholder="0"><span>horas</span></label><label class="tpf"><input id="tpm" type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span>min</span></label><label class="tpf"><input id="tps" type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span>seg</span></label></div><button class="p" id="tpok" style="width:100%;margin-top:12px">Agregar</button><button id="tpno" style="width:100%;margin-top:6px;background:transparent">Cancelar</button></div></div>
+<div class="dlg" id="tpd"><div><div class="tb" style="margin-bottom:12px"><h2>Nueva sugerencia</h2><button class="ic p" id="tpok" aria-label="Agregar sugerencia" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><div class="tpw"><label class="tpf"><input id="tph" type="number" min="0" max="23" inputmode="numeric" placeholder="0"><span>horas</span></label><label class="tpf"><input id="tpm" type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span>min</span></label><label class="tpf"><input id="tps" type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span>seg</span></label></div><button id="tpno" style="width:100%;margin-top:6px;background:transparent">Cancelar</button></div></div>
 <div class="dlg" id="vac" style="z-index:7"><div><h2>La app está vacía</h2><p class="hint">No encontré datos tuyos guardados aquí. Si tienes una copia de seguridad, impórtala.</p><button class="p" id="vaci" style="width:100%">Importar copia</button><button id="vacn" style="width:100%;margin-top:8px;background:transparent">Empezar de cero</button><input id="vacf" type="file" accept=".json,application/json" hidden></div></div>
 <nav class="dock"><button class="dk on" id="d1" aria-label="Hábitos"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg></button><button class="dk" id="d3" aria-label="Ahora"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 9.1A7 7 0 1 1 11.2 18.9"/><path d="M15 7V4M13 3.5h4M20 8l1-1M15 14l2.5-2.5"/><path d="M4 10.5h4M2 14h7M4 17.5h4"/></svg></button><button class="dk" id="d5" aria-label="Temporizador"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8.2"/><path d="M12 14V9a5 5 0 1 1 -4.33 7.5z" fill="currentColor" stroke="none"/><path d="M10 2h4M12 2v3.5M18.5 7.5l1.5-1.5"/></svg></button><button class="dk" id="d4" aria-label="Notas"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></button><button class="dk" id="d2" aria-label="Perfil"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></button></nav>
 <div id="tb3" class="bar tbar" style="display:none" aria-hidden="true"><div class="f" id="tf3"></div><div class="l" id="tl3"></div><div class="l l2" id="tl3b"></div></div>
@@ -604,11 +608,10 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   <div id="nbar"><div id="npn" hidden><small>Estilo</small><div class="ng"><button data-b="h1">Título</button><button data-b="h2">Encabezado</button><button data-b="h3">Subtítulo</button><button data-b="div">Texto</button></div><small>Tamaño</small><div class="ng"><button id="nmn" aria-label="Reducir tamaño">−</button><input id="nsz" type="number" inputmode="numeric" min="10" max="72" value="16" aria-label="Tamaño de letra"><button id="nmx" aria-label="Aumentar tamaño">+</button></div><small>Letra</small><div class="ng"><button data-c="bold" aria-label="Negrita"><b>N</b></button><button data-c="italic" aria-label="Cursiva"><i>K</i></button><button data-c="underline" aria-label="Subrayado"><u>S</u></button><button data-c="strikeThrough" aria-label="Tachado"><s>T</s></button></div><small>Alineación</small><div class="ng"><button data-c="justifyLeft" aria-label="Izquierda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></button><button data-c="justifyCenter" aria-label="Centrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button><button data-c="justifyRight" aria-label="Derecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M10 12h10M7 18h13"/></svg></button></div></div><div id="ntb"><button id="naa" aria-label="Formato de texto" aria-expanded="false">Aa</button><button id="nck" aria-label="Lista con círculos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12l3.2 2.8L16 9"/></svg></button><button id="nim" aria-label="Añadir imagen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></button><button id="ndl" aria-label="Eliminar nota" style="display:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button><input id="nimf" type="file" accept="image/*" hidden></div></div>
 </div></div>
 <div class="dlg" id="nrm" style="z-index:13"><div>
-  <h2>Recordarme</h2><label>Dentro de</label><div class="chips" id="nrc"></div>
+  <div class="tb" style="margin-bottom:12px"><h2>Recordarme</h2><button class="ic p" id="nry" aria-label="Guardar recordatorio" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><label>Dentro de</label><div class="chips" id="nrc"></div>
   <label>O elige la fecha y la hora</label><div class="fl"><div><input id="nrd" type="date"></div><div><input id="nrh" type="time"></div></div>
   <button id="nrs" style="width:100%;margin:0 0 8px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px"></button>
   <p class="hint" id="nre" style="color:#e5584a;margin:0 4px 8px"></p>
-  <button class="p" id="nry" style="width:100%">Guardar recordatorio</button>
   <button id="nrq" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">Quitar recordatorio</button>
   <button id="nrn" style="width:100%;margin-top:4px;background:transparent;color:var(--mut)">Cancelar</button>
 </div></div>
@@ -624,7 +627,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   <button id="skc" style="width:100%;margin-top:4px;background:transparent;color:var(--mut)">Cancelar</button>
 </div></div>
 <div class="sh" id="sh"><div>
-  <div class="tb"><button class="ic" id="cx" aria-label="Atrás"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="sht">Nuevo hábito</h2></div>
+  <div class="tb"><button class="ic" id="cx" aria-label="Atrás"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="sht">Nuevo hábito</h2><button class="ic p" id="addb" aria-label="Agregar hábito" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
   <label for="n">Nombre</label><input id="n" placeholder="Por ejemplo: Leer" maxlength="40">
   <label>Icono</label>
   <button class="ipb" id="ipb"><span class="hic" id="ipi"></span><span style="flex:1;text-align:left" id="ipt">Elegir icono</span><span style="color:var(--mut)">&#8964;</span></button>
@@ -634,7 +637,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   <select id="fr"><option value="diario">Diaria</option><option value="dias">Días personalizados</option><option value="semanal">Cada semana</option><option value="mensual">Cada mes</option><option value="anual">Cada año</option></select>
   <div class="days" id="dd"></div>
   <label class="ck"><input type="checkbox" id="rp"> Se puede repetir sin límite en el día</label>
-  <div class="stk"><button class="p" id="addb" style="width:100%">Agregar hábito</button></div>
+  
 </div></div>
 <div class="dlg" id="mn"><div>
   <h2>¿Qué quieres agregar?</h2>
@@ -643,13 +646,13 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   <button class="mo" id="msg"><span class="hic" id="msgi"></span><span><b>Hábitos sugeridos</b><small>Ideas listas para agregar con un toque</small></span></button>
 </div></div>
 <div class="sh" id="sq"><div>
-  <div class="tb"><button class="ic" id="qx" aria-label="Atrás"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2>Tarea rápida</h2></div>
+  <div class="tb"><button class="ic" id="qx" aria-label="Atrás"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2>Tarea rápida</h2><button class="ic p" id="qa" aria-label="Agregar tarea" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8l8-10h-6z"/></svg></span><span style="color:var(--mut);font-size:13px">Empieza ahora y se suma a tu lista de hoy</span></div>
   <label for="qn">¿Qué tienes que hacer?</label><input id="qn" placeholder="Por ejemplo: Compras a la pulpería" maxlength="50" autocomplete="off">
   <div class="chips" id="qs"></div>
   <label for="qd">Duración (min)</label><div class="qrow"><input id="qd" type="number" min="0.5" step="any" max="600" value="30" inputmode="decimal"><div class="chips" id="qdc"></div></div>
-  <label>Al agregar, iniciar</label><div class="chips" id="qmd"></div>
-  <div class="stk"><button class="p" id="qa" style="width:100%">Agregar tarea</button></div>
+  <label>Iniciar al agregar</label><div class="chips" id="qmd"></div>
+  
 </div></div>
 <div class="sh" id="hd"><div>
   <div class="tb"><button class="ic" id="hdx" aria-label="Atrás"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button><h2 id="hdt" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></h2><button class="ic" id="hdm" aria-label="Opciones del hábito"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
@@ -695,11 +698,10 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </div></div>
 <div class="ov" id="lgn" style="z-index:20"><h1>Mis hábitos</h1><h2>¿Quién va a entrar?</h2><div id="lgl" style="width:min(340px,90%)"></div><button class="s" id="lgna" style="margin-top:10px">+ Agregar perfil</button></div>
 <div class="dlg" id="nu" style="z-index:22"><div>
-  <h2>Nuevo perfil</h2>
+  <div class="tb" style="margin-bottom:12px"><h2>Nuevo perfil</h2><button class="ic p" id="nuy" aria-label="Crear perfil" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
   <p class="hint" style="margin:0 4px 12px">Tendrá sus propios hábitos, notas y progreso.</p>
   <label for="nun">Nombre</label><input id="nun" maxlength="30" placeholder="Por ejemplo: Ana" autocomplete="off">
   <p class="hint" id="nue" style="color:#e5584a;margin:0 4px 8px"></p>
-  <button class="p" id="nuy" style="width:100%">Crear perfil</button>
   <button id="nuc" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">Cancelar</button>
 </div></div>
 <script>
@@ -753,7 +755,7 @@ game:"M7.5 7h9a4 4 0 0 1 3.9 3.1l.9 4.3a2.3 2.3 0 0 1-3.7 2.2L15 15.5H9l-2.7 2.1
 wallet:"M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7l12-3v3M16 14h.01",chart:"M4 20V4M4 20h16M8 16l4-5l3 3l5-7",target:C(12,12,9)+C(12,12,5)+C(12,12,1),star:"M12 3.5l2.6 5.3l5.9.8l-4.3 4.1l1 5.8l-5.2-2.8l-5.2 2.8l1-5.8l-4.3-4.1l5.9-.8z",bell:"M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4",calendar:Rc(4,5,16,16)+"M4 10h16M8 3v4M16 3v4",list:"M9 6h11M9 12h11M9 18h11M4 6l1 1l2-2M4 12l1 1l2-2M4 18l1 1l2-2",leaf:"M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8",car:"M3 16v-4l2-5h14l2 5v4zM3 16h18M7 16v2M17 16v2",flag:"M5 21V4M5 4h12l-2 4l2 4H5",
 bolt:"M13 3L5 13h6l-1 8l8-10h-6z",gear:"M10.3 4.3c.4-1.7 2.9-1.7 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.6c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.8 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-2.9 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.4-1.8-2.9 0-3.4a1.7 1.7 0 0 0 1-2.6c-.9-1.5.8-3.3 2.4-2.4c1 .6 2.3.1 2.6-1zM9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0",pen:"M12 3c2 3 4 6 4 10l-4 8l-4-8c0-4 2-7 4-10zM12 12.5V21"+C(12,11,1.5),layers:"M12 4l-8 4l8 4l8-4zM4 12l8 4l8-4M4 16l8 4l8-4",bezier:C(5,19,2)+C(19,5,2)+"M7 19c9 0 1-14 10-14",trophy:"M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4",sunset:"M3 19h18M7 19a5 5 0 0 1 10 0M12 8v3M4.9 12.9l1.4 1.4M19.1 12.9l-1.4 1.4M3 15h2M19 15h2"};
 var G={"Descanso":["bed","moon","alarm","sun"],"Higiene":["drop","shower","tooth","sparkles"],"Comida":["meal","coffee","apple","bowl","glass","cart","chef"],"Estudio y trabajo":["case","laptop","code","book","pencil","cap","globe","translate","chat","bulb","journal","pen","layers","bezier"],"Creativo":["music","palette","camera","video"],"Hogar":["shirt","home","trash","plant","paw"],"Salud y deporte":["dumb","run","bike","yoga","heart","scale","pill"],"Ocio y social":["game","tv","phones","users","call"],"Otros":["wallet","chart","target","star","bell","calendar","list","leaf","car","flag"]};
-IC.note="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5";IC.pin="M9 4h6l-1 5l3 3v2H7v-2l3-3zM12 14v7";IC.plus="M12 5v14M5 12h14";IC.skip="M5 5l9 7l-9 7zM18 5v14";IC.undo="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3";
+IC.note="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5";IC.pin="M9 4h6l-1 5l3 3v2H7v-2l3-3zM12 14v7";IC.plus="M12 5v14M5 12h14";IC.check="M5 12.5l4.5 4.5L19 7.5";IC.skip="M5 5l9 7l-9 7zM18 5v14";IC.undo="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3";
 function ic(k,z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(IC[k]||IC.star)+'"/></svg>'}
 function guess(n){n=n.toLowerCase();var m=[["cama","bed"],["dorm","moon"],["sueñ","moon"],["despert","alarm"],["levant","alarm"],["madrug","sun"],["aseo","shower"],["baño","shower"],["diente","tooth"],["agua","glass"],["medic","pill"],["pastilla","pill"],["desayun","meal"],["almuerz","meal"],["cena","meal"],["comer","meal"],["comida","meal"],["café","coffee"],["compra","cart"],["cocin","chef"],["trabaj","case"],["código","code"],["program","code"],["playstation","game"],["jugar","game"],["juego","game"],["diario","journal"],["lectur","book"],["leer","book"],["estudi","cap"],["ingl","globe"],["ejerc","dumb"],["gym","dumb"],["correr","run"],["bici","bike"],["medit","yoga"],["yoga","yoga"],["guitarra","music"],["músic","music"],["dibuj","palette"],["diseñ","pen"],["logo","pen"],["flyer","pen"],["gráfic","pen"],["video","video"],["ropa","shirt"],["lavar","shirt"],["limpi","sparkles"],["cuarto","sparkles"],["basura","trash"],["planta","plant"],["amigo","users"],["llam","call"],["ahorr","wallet"],["finanz","wallet"],["plan","target"]];for(var i=0;i<m.length;i++)if(n.indexOf(m[i][0])>-1)return m[i][1];return "star"}
 /* descuentos de hoy por tareas rápidas */
@@ -866,8 +868,10 @@ function render(){
  if(filt==="hoy"){items=pend.concat(dn);mode="today"}else if(filt==="todos"){items=S.habits.filter(function(h){return !h.off});mode="all"}else{items=S.habits.filter(tomDue);mode="tom"}
  var l=document.getElementById("list");
  l.innerHTML=items.length?"":'<div class="empty">'+(filt==="man"?"Nada programado para mañana.":S.habits.length?"Hoy no toca ningún hábito.":'Agrega tu primer hábito con el botón +.<br><button class="p" id="esg" style="margin-top:14px">Ver hábitos sugeridos</button>')+'</div>';
+ var dnl=mode==="tom"?[]:items.filter(function(h){return isDue(h)&&isDone(h)});items=items.filter(function(h){return dnl.indexOf(h)<0});
  var gr=[[],[],[]];items.forEach(function(h){gr[mom(h.time)].push(h)});
- gr.forEach(function(g,i){if(!g.length)return;var hd=document.createElement("div");hd.className="mm";hd.innerHTML=ic(MOM[i][1],16)+'<span>'+MOM[i][0]+'</span><em>'+(mode==="today"?g.filter(isDone).length+'/'+g.length:g.length)+'</em>';l.appendChild(hd);g.forEach(function(h){l.appendChild(row(h,mode))})});
+ gr.forEach(function(g,i){if(!g.length)return;var hd=document.createElement("div");hd.className="mm";hd.innerHTML=ic(MOM[i][1],16)+'<span>'+MOM[i][0]+'</span><em>'+g.length+'</em>';l.appendChild(hd);g.forEach(function(h){l.appendChild(row(h,mode))})});
+ if(dnl.length){var hc=document.createElement("div");hc.className="mm";hc.innerHTML=ic("check",16)+'<span>Completadas</span><em>'+dnl.length+'</em>';l.appendChild(hc);dnl.forEach(function(h){l.appendChild(row(h,mode))})}
  var eb=document.getElementById("esg");if(eb)eb.onclick=function(){sugOpen(true)};
  [].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.f===filt)});lastNow="";if(tab==="n"){renderNow();renderCdn()}}
 function lock(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x}).catch(function(){})}catch(e){}}
@@ -890,7 +894,7 @@ document.getElementById("cy").onclick=closeOv;
 document.getElementById("cn").onclick=function(){document.getElementById("cf").classList.remove("on")};
 document.getElementById("test").onclick=function(){openOv(nowH||S.habits[0],true)};
 function resetForm(){document.getElementById("n").value="";document.getElementById("h").value="08:00";document.getElementById("d").value=30;fr.value="diario";dd.classList.remove("on");sel=[];[].forEach.call(dd.children,function(b){b.classList.remove("sel")});document.getElementById("rp").checked=false;selIcon=null;[].forEach.call(ipk.querySelectorAll("button"),function(x){x.classList.remove("sel")});setIpi();ipk.style.display="none";dd.style.outline="";document.getElementById("sh").scrollTop=0}
-function sheet(o){document.getElementById("sh").classList.toggle("on",o);if(o){resetForm();editId=null;document.getElementById("sh").classList.remove("uq");document.getElementById("sht").textContent="Nuevo hábito";document.getElementById("addb").textContent="Agregar hábito"}}
+function sheet(o){document.getElementById("sh").classList.toggle("on",o);if(o){resetForm();editId=null;document.getElementById("sh").classList.remove("uq");document.getElementById("sht").textContent="Nuevo hábito";document.getElementById("addb").setAttribute("aria-label","Agregar hábito")}}
 var QD=["Compras a la pulpería","Mandado","Llevar un pedido","Recoger un encargo","Pagar un recibo","Ir al banco","Lavar los platos","Sacar la basura","Barrer","Regar las plantas","Hacer una llamada","Cargar el celular"];
 function qsug(){var v=document.getElementById("qn").value.trim().toLowerCase(),hs=Object.keys(S.qh||{}).reverse(),all=hs.concat(QD.filter(function(x){return hs.indexOf(x)<0})),r=all.filter(function(x){var l=x.toLowerCase();return !v||(l.indexOf(v)>-1&&l!==v)}).slice(0,5),box=document.getElementById("qs");box.innerHTML="";
  r.forEach(function(x){var b=document.createElement("button");b.textContent=x;b.onclick=function(){document.getElementById("qn").value=x;if(S.qh&&S.qh[x])document.getElementById("qd").value=S.qh[x];qdSync();qsug()};box.appendChild(b)})}
@@ -900,17 +904,17 @@ var qdc=document.getElementById("qdc");
 [0.5,1,5,10,15,20,30].forEach(function(m){var b=document.createElement("button");b.dataset.m=m;b.innerHTML=ic("clock",12)+'<span>'+(m<1?"30 s":m+" min")+'</span>';b.onclick=function(){document.getElementById("qd").value=m;qdSync()};qdc.appendChild(b)});
 function qdSync(){var v=+document.getElementById("qd").value;[].forEach.call(qdc.children,function(b){b.classList.toggle("sel",+b.dataset.m===v)})}
 document.getElementById("qd").oninput=qdSync;
-var QM="cron";try{QM=localStorage.getItem("habitos-qmode")||"cron"}catch(e){}if(["cron","tmr","no"].indexOf(QM)<0)QM="cron";
-var qmd=document.getElementById("qmd");
-[["cron","Cronómetro","clock"],["tmr","Temporizador","bell"],["no","Nada",""]].forEach(function(m){var b=document.createElement("button");b.dataset.m=m[0];b.innerHTML=(m[2]?ic(m[2],12):"")+"<span>"+m[1]+"</span>";b.onclick=function(){QM=m[0];try{localStorage.setItem("habitos-qmode",QM)}catch(e){}qmSync()};qmd.appendChild(b)});
-function qmSync(){[].forEach.call(qmd.children,function(b){b.classList.toggle("sel",b.dataset.m===QM)})}
+var QM="cron";try{QM=localStorage.getItem("habitos-qmode")==="no"?"no":"cron"}catch(e){}
+var qmd=document.getElementById("qmd"),qmb=document.createElement("button");qmb.innerHTML=ic("clock",12)+"<span>Cronómetro</span>";
+qmb.onclick=function(){QM=QM==="cron"?"no":"cron";try{localStorage.setItem("habitos-qmode",QM)}catch(e){}qmSync()};qmd.appendChild(qmb);
+function qmSync(){qmb.classList.toggle("sel",QM==="cron");qmb.setAttribute("aria-pressed",QM==="cron"?"true":"false")}
 document.getElementById("qx").onclick=function(){quick(false)};
 document.getElementById("qa").onclick=function(){var n=document.getElementById("qn"),v=n.value.trim();if(!v){n.focus();return}var du=parseFloat(document.getElementById("qd").value);du=isNaN(du)?30:Math.max(0.5,du);
  var tk=takeTime(du);var dsc=tk.names.length?"Descontado de: "+tk.names.join(", "):"";var nh={cuts:tk.cuts,id:Date.now(),name:v,time:hm(),dur:du,freq:"unico",date:T(),days:[],rep:false,icon:"bolt",created:T(),ex:false,log:[]};S.habits.push(nh);
  S.qh=S.qh||{};S.qh[v]=du;save();quick(false);render();
  var msg="";
  if(QM==="cron"){startH(nh);msg="Cronómetro iniciado"}
- else if(QM==="tmr"){if(TM.st==="idle"){tStart(Math.max(1,Math.round(du*60)));msg="Temporizador iniciado"}else msg="El temporizador ya está en uso; la tarea se agregó sin él"}
+
  if(msg||dsc)toast((msg?msg+": «"+v+"»":"")+(msg&&dsc?" · ":"")+dsc)};
 var mn=document.getElementById("mn");
 mn.onclick=function(e){if(e.target===mn)mn.classList.remove("on")};
@@ -949,7 +953,7 @@ document.getElementById("d1").onclick=function(){go("h")};
 document.getElementById("d2").onclick=function(){go("p")};
 document.getElementById("chp").onclick=function(){document.getElementById("ph").click()};
 document.getElementById("rmp").onclick=function(){S.profile.photo="";save();render()};
-document.getElementById("svp").onclick=function(){var v=document.getElementById("pnm").value.trim();S.profile.name=v||"Jeisson";save();render();var b=document.getElementById("svp");b.textContent="Guardado";setTimeout(function(){b.textContent="Guardar"},1200)};
+document.getElementById("svp").onclick=function(){var v=document.getElementById("pnm").value.trim();S.profile.name=v||"Jeisson";save();render();toast("Perfil guardado")};
 document.getElementById("ph").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),z=200;c.width=c.height=z;var m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S.profile.photo=c.toDataURL("image/jpeg",0.82);save();render()};im.src=r.result};r.readAsDataURL(f)};
 var ptab="pr",rng="h";
 document.getElementById("gear").innerHTML=ic("gear",21);
@@ -1003,7 +1007,7 @@ function openMenu(h,mode){amH=h;amM=mode||"day";var db=amM==="db",g=function(i){
  g("am").classList.add("on")}
 function remToday(h){var up=undoPoint();if(h.freq==="unico"&&nToday(h)>0)qlRm(h);if(h.freq==="unico")S.habits=S.habits.filter(function(x){return x!==h});else{h.skip=h.skip||[];if(h.skip.indexOf(T())<0)h.skip.push(T())}if(S.timers)delete S.timers[h.id];save();render();up(h.freq==="unico"?"Tarea quitada":"Quitado de hoy")}
 function openEdit(h){document.getElementById("am").classList.remove("on");sheet(true);editId=h.id;var q=h.freq==="unico";document.getElementById("sh").classList.toggle("uq",q);
- document.getElementById("sht").textContent=q?"Editar tarea rápida":"Editar hábito";document.getElementById("addb").textContent="Guardar cambios";
+ document.getElementById("sht").textContent=q?"Editar tarea rápida":"Editar hábito";document.getElementById("addb").setAttribute("aria-label","Guardar cambios");
  document.getElementById("n").value=h.name;selIcon=h.icon||guess(h.name);setIpi();document.getElementById("h").value=h.time;document.getElementById("d").value=h.dur;
  if(!q){fr.value=h.freq;sel=(h.days||[]).slice();[].forEach.call(dd.children,function(b,i){b.classList.toggle("sel",sel.indexOf(i)>-1)});dd.classList.toggle("on",fr.value==="dias");document.getElementById("rp").checked=!!h.rep}}
 document.getElementById("am").onclick=function(e){if(e.target===this)this.classList.remove("on")};
@@ -1309,7 +1313,7 @@ function renderNotes(){var el=document.getElementById("nlist"),a=S.notes.slice()
   b.onclick=function(){openNote(n)};
   var w=document.createElement("div"),t=document.createElement("button"),on=!!(n.rem&&!n.rd);w.className="ncw";t.className="nbl"+(on?" on":"");t.setAttribute("aria-pressed",on);t.setAttribute("aria-label",on?"Desactivar recordatorio":"Activar recordatorio");t.innerHTML=ic("bell",18);
   t.onclick=function(){if(on){n.roff=n.rem;n.rem=null;save();renderNotes();toast("Recordatorio desactivado")}else if(n.roff>Date.now()){n.rem=n.roff;n.rd=false;save();askNotif();renderNotes();toast("Recordatorio: "+fdt(n.rem))}else{nCard=n;nd={id:n.id,rem:null,rd:false};snr.onclick()}};
-  var dw=document.createElement("div");dw.className="ndw";var dc=document.createElement("span");dc.className="ndc";dc.textContent=new Date(n.upd).toLocaleDateString("es",{day:"numeric",month:"short"}).replace(".","");dw.appendChild(dc);if(n.rem&&!n.rd){var rc=document.createElement("span");rc.className="ndc ra";rc.textContent=fdt(n.rem);dw.appendChild(rc)}w.appendChild(b);w.appendChild(dw);w.appendChild(t);el.appendChild(swipeDel(w,"Eliminar",function(){var up=undoPoint();S.notes=S.notes.filter(function(x){return x!==n});save();renderNotes();up("Nota eliminada")},{label:n.pin?"Desfijar":"Fijar",fn:function(){n.pin=!n.pin;save();renderNotes();toast(n.pin?"Nota fijada arriba":"Nota desfijada")}}))})}
+  var dw=document.createElement("div");dw.className="ndw";var dc=document.createElement("span");dc.className="ndc";dc.textContent=new Date(n.upd).toLocaleDateString("es",{day:"numeric",month:"short"}).replace(".","");dw.appendChild(dc);if(n.rem&&!n.rd){var rc=document.createElement("span");rc.className="ndc ra";rc.textContent=fdt(n.rem);dw.appendChild(rc)}w.appendChild(b);w.appendChild(dw);w.appendChild(t);el.appendChild(swipeDel(w,"Eliminar",function(){var up=undoPoint();S.notes=S.notes.filter(function(x){return x!==n});save();renderNotes();up("Nota eliminada")},{label:n.pin?"Desfijar":"Fijar",icon:ic("pin",20),dicon:ic("trash",20),fn:function(){n.pin=!n.pin;save();renderNotes();toast(n.pin?"Nota fijada arriba":"Nota desfijada")}}))})}
 var nd={id:null,rem:null,rd:false},nQ=null,nCard=null;
 function ndRem(){document.getElementById("snrs").textContent=nd.rem?fdt(nd.rem)+(nd.rd?" · ya pasó":""):"Sin recordatorio"}
 function openNote(n){nCard=null;var g=function(i){return document.getElementById(i)};nd=n?{id:n.id,rem:n.rem,rd:n.rd}:{id:null,rem:null,rd:false};
@@ -1633,20 +1637,21 @@ function renderCdn(){var h=document.getElementById("cdh"),b=document.getElementB
 function askDelHabit(h){ask("¿Eliminar «"+h.name+"» para siempre?","Se borra el hábito y todo su historial. Si te equivocas, puedes deshacerlo unos segundos.","Eliminar",function(){var up=undoPoint();S.habits=S.habits.filter(function(x){return x!==h});if(S.timers)delete S.timers[h.id];save();lastNow="";render();up("«"+h.name+"» eliminado")});document.getElementById("dly").style.cssText="width:100%;background:#d9473a;color:#fff"}
 /* deslizar a la izquierda para eliminar */
 var SWO=null;
-function swipeDel(el,label,fn,ex){var w=document.createElement("div");w.className="swp";var b=document.createElement("button");b.className="swd";b.textContent=label;b.setAttribute("aria-label",label);w.appendChild(b);var b2=null;if(ex){b2=document.createElement("button");b2.className="swd swx";b2.textContent=ex.label;b2.setAttribute("aria-label",ex.label);w.appendChild(b2)}w.appendChild(el);
- var W=ex?180:90,x0=0,y0=0,pos=0,drag=false,dead=false,id=null,open=false,moved=false;
- function set(v,anim){pos=v;el.style.transition=anim?"transform .22s ease":"none";el.style.transform=v?"translateX("+v+"px)":"";b.style.opacity=v<0?"1":"0";if(b2)b2.style.opacity=v<0?"1":"0"}
- function close(){open=false;set(0,true);if(SWO===api)SWO=null}
+function swipeDel(el,label,fn,ex){var w=document.createElement("div");w.className="swp";var b=document.createElement("button");b.className="swd";b.textContent=label;b.setAttribute("aria-label",label);w.appendChild(b);var b2=null;if(ex){w.classList.add("swc");b2=document.createElement("button");b2.className="swd swx";b2.innerHTML=ex.icon+"<span>"+ex.label+"</span>";b2.setAttribute("aria-label",ex.label);w.appendChild(b2);b.innerHTML=ex.dicon+"<span>"+label+"</span>"}w.appendChild(el);
+ var W=90,WL=ex?90:0,x0=0,y0=0,pos=0,drag=false,dead=false,id=null,dir=0,moved=false;
+ function set(v,anim){pos=v;el.style.transition=anim?"transform .22s ease":"none";el.style.transform=v?"translateX("+v+"px)":"";b.style.opacity=v<0?"1":"0";if(b2)b2.style.opacity=v>0?"1":"0"}
+ function close(){dir=0;set(0,true);if(SWO===api)SWO=null}
  var api={close:close};
  el.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;if(SWO&&SWO!==api)SWO.close();x0=e.clientX;y0=e.clientY;drag=false;dead=false;moved=false;id=e.pointerId});
  el.addEventListener("pointermove",function(e){if(e.pointerId!==id||dead)return;var mx=e.clientX-x0,my=e.clientY-y0;
   if(!drag){if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){dead=true;return}if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.4){drag=true;try{el.setPointerCapture(id)}catch(x){}}else return}
-  moved=true;set(Math.max(-W-24,Math.min(0,(open?-W:0)+mx)),false)});
- function end(e){if(e.pointerId!==id)return;if(drag){open=pos<-W/2;set(open?-W:0,true);SWO=open?api:null}id=null;drag=false}
+  moved=true;var base=dir<0?-W:dir>0?WL:0;set(Math.max(-W-24,Math.min(WL?WL+24:0,base+mx)),false)});
+ function end(e){if(e.pointerId!==id)return;if(drag){dir=pos<-W/2?-1:(WL&&pos>WL/2)?1:0;set(dir<0?-W:dir>0?WL:0,true);SWO=dir?api:null}id=null;drag=false}
  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
- w.addEventListener("click",function(e){if(moved){moved=false;e.stopPropagation();e.preventDefault();return}if(open&&!(e.target.closest&&e.target.closest(".swd"))){e.stopPropagation();e.preventDefault();close()}},true);
+ w.addEventListener("click",function(e){if(moved){moved=false;e.stopPropagation();e.preventDefault();return}if(dir&&!(e.target.closest&&e.target.closest(".swd"))){e.stopPropagation();e.preventDefault();close()}},true);
  b.onclick=function(){close();fn()};if(b2)b2.onclick=function(){close();ex.fn()};
  return w}
+
 /* deslizar entre pestañas (desde zona vacía, encabezado o bordes) */
 var TABO=["h","n","m","t","p"],tsx=0,tsy=0,tst=0,tsok=false;
 function swTab(d){var i=TABO.indexOf(tab)+d;if(i<0||i>=TABO.length)return;go(TABO[i]);var a=document.querySelector(".app:not([style*='display: none'])");if(a){a.classList.remove("swl","swr");void a.offsetWidth;a.classList.add(d>0?"swl":"swr");setTimeout(function(){a.classList.remove("swl","swr")},260)}}
